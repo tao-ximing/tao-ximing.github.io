@@ -21,6 +21,7 @@ const ROUTES = [
     title: "Ximing Tao",
     description: `Ximing Tao ${home.tagline.replace(/^I /, "")}`,
   },
+  ...home.sections.map((s) => ({ slug: s.slug, title: `${s.title} · Ximing Tao`, description: s.note })),
   ...PROJECT_SLUGS.map((slug) => {
     const project = readJson(`projects/${slug}.json`);
     return { slug: `projects/${slug}`, title: `${project.name} · Ximing Tao`, description: project.summary };

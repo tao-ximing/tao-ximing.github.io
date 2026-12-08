@@ -963,3 +963,51 @@ h1:focus {
   font-size: 12px;
   overflow-x: auto;
 }
+
+/* ---------- home sections ---------- */
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  margin: 56px 0 40px;
+  border-top: 1px solid var(--line);
+}
+
+.sections a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sections a span {
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+.sections a:hover span {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+.intro ul.entries {
+  list-style: none;
+  padding: 0;
+  margin-top: 28px;
+}
+
+.entries li {
+  margin: 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.entries a,
+.entries b {
+  font-size: 20px;
+  font-weight: 600;
+}

@@ -1,19 +1,5 @@
 {
  "tagline": "I build AI workflows and business systems that turn messy processes into things you can trace and rerun.",
- "essays": [
-  {
-   "title": "Don’t Use Search for Numbers",
-   "kind": "Report"
-  },
-  {
-   "title": "Let the Database Block Conflicts",
-   "kind": "Report"
-  },
-  {
-   "title": "One Sentence, One Intent?",
-   "kind": "Note"
-  }
- ],
  "askNote": "Pre-written, not generated",
  "questions": [
   {
@@ -41,21 +27,14 @@
    "id": "fail",
    "q": "Ever messed one up?",
    "src": "Property Legal Assistant / Looking back",
-   "text": "Yes. The Property Legal Assistant assumed every message had only one intent. I felt that was wrong at the time, couldn’t find a clean fix, and we needed to ship. If I rebuilt it, I’d split intents first. Still writing up the post-mortem.",
+   "text": "Yes. The Property Legal Assistant assumed every message had only one intent. I felt that was wrong at the time, couldn’t find a clean fix, and we needed to ship. If I rebuilt it, I’d split intents first.",
    "phrase": "a project I'd redo"
-  },
-  {
-   "id": "log",
-   "q": "What are you writing lately?",
-   "src": "Writing / Drafts",
-   "text": "Working on three drafts right now: \"Don’t Use Search for Numbers\", \"Let the Database Block Conflicts\", and \"One Sentence, One Intent?\".",
-   "phrase": "what I'm writing"
   },
   {
    "id": "bag",
    "q": "What do you do after work?",
    "src": "Side projects",
-   "text": "Only one thing in the bag so far: Home KTV. Phones act as the song queue, and the TV runs the main player. Saving the empty slots for whatever’s next.",
+   "text": "Only one so far: Home KTV. Phones act as the song queue, and the TV runs the main player.",
    "phrase": "what I do after work"
   },
   {
@@ -67,7 +46,8 @@
    "phrase": "how to reach me"
   }
  ],
- "quests": [
+ "bio": "I live in Melbourne. I trust rules, stay sceptical of LLMs, and like systems I can rerun from the middle.",
+ "work": [
   {
    "name": "Sales Order Automation",
    "what": "Email orders → extract → rule checks → CSV → AX",
@@ -83,7 +63,7 @@
   {
    "name": "Property Legal Assistant",
    "what": "Property law Q&A over 10,000 questions",
-   "reward": "Eval set · Unbeaten boss: multi-intent",
+   "reward": "Eval set · Still unsolved: multi-intent",
    "slug": "property-legal-assistant"
   },
   {
@@ -93,6 +73,28 @@
    "slug": "school-management"
   }
  ],
- "bio": "I live in Melbourne. I trust rules, stay sceptical of LLMs, and like systems I can rerun from the middle.",
- "afterHours": "After hours I build things like Home KTV: phones queue the songs, the TV plays them."
+ "notes": [],
+ "side": [
+  {
+   "name": "Home KTV",
+   "what": "Phones act as the song queue, and the TV runs the main player."
+  }
+ ],
+ "sections": [
+  {
+   "slug": "work",
+   "title": "Work",
+   "note": "Systems I built at work."
+  },
+  {
+   "slug": "notes",
+   "title": "Notes",
+   "note": "Things I write down."
+  },
+  {
+   "slug": "side",
+   "title": "Side",
+   "note": "Things I make for myself."
+  }
+ ]
 }

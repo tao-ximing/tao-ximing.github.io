@@ -33,29 +33,17 @@ export default function Home() {
       </p>
       <Answer questions={questions} currentId={currentId} code="Q" note={home.askNote} />
 
-      <h2>Projects</h2>
-      <ul>
-        {home.quests.map((q) => (
-          <li key={q.slug}>
-            <a href={to(`projects/${q.slug}`)}>{q.name}</a>: {q.what}. <span className="muted">{q.reward}.</span>
-          </li>
+      <nav className="sections" aria-label="Sections">
+        {home.sections.map((s) => (
+          <a key={s.slug} href={to(s.slug)}>
+            {s.title} <span aria-hidden="true">→</span>
+          </a>
         ))}
-      </ul>
+      </nav>
 
-      <h2>Writing</h2>
-      <ul>
-        {home.essays.map((e) => (
-          <li key={e.title}>
-            {e.title} <span className="muted">({e.kind}, drafting)</span>
-          </li>
-        ))}
-      </ul>
-
-      <h2>Elsewhere</h2>
-      <p>
+      <p className="muted">
         <a href={githubUrl}>GitHub</a> · <a href={`mailto:${email}`}>Email</a> · <a href={to("palette")}>Colours</a>
       </p>
-      <p className="muted">{home.afterHours}</p>
     </div>
   );
 }

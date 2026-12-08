@@ -9,10 +9,14 @@ import { assetBase } from "./shared/site.js";
 // project root); scripts/prerender.mjs uses it to emit modulepreload hints.
 const HOME = { file: "src/pages/Home.jsx", load: () => import("./pages/Home.jsx") };
 const PROJECT = { file: "src/pages/Project.jsx", load: () => import("./pages/Project.jsx") };
+const SECTION = { file: "src/pages/Section.jsx", load: () => import("./pages/Section.jsx") };
 
 /** @type {Record<string, PageModule>} */
 const PAGES = {
   "": HOME,
+  work: SECTION,
+  notes: SECTION,
+  side: SECTION,
   "projects/sales-order-automation": PROJECT,
   "projects/sales-order-copilot": PROJECT,
   "projects/property-legal-assistant": PROJECT,
@@ -28,6 +32,9 @@ const ALIASES = {
 
 export const ROUTE_TITLES = {
   "": "Ximing Tao",
+  work: "Work · Ximing Tao",
+  notes: "Notes · Ximing Tao",
+  side: "Side · Ximing Tao",
   "projects/sales-order-automation": "Sales Order Automation · Ximing Tao",
   "projects/sales-order-copilot": "Sales Order Copilot · Ximing Tao",
   "projects/property-legal-assistant": "Property Legal Assistant · Ximing Tao",

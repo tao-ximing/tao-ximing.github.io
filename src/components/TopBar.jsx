@@ -9,7 +9,13 @@ export default function TopBar({ slug }) {
       <a className="brand" href={to("")}>
         Ximing Tao
       </a>
-      <span className="where">/ {slug}</span>
+      {isProject ? (
+        <span className="where">
+          / <a href={to("work")}>work</a> / {slug.slice("projects/".length)}
+        </span>
+      ) : (
+        <span className="where">/ {slug}</span>
+      )}
       <nav aria-label="Main">
         {isProject && (
           <>

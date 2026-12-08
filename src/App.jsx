@@ -11,7 +11,8 @@ function runViewTransition(update) {
     update();
     return;
   }
-  document.startViewTransition(update);
+  // A quick second navigation skips the first transition; that is expected.
+  document.startViewTransition(update).ready.catch(() => {});
 }
 
 /**

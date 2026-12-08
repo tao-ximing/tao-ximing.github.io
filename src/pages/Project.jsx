@@ -56,7 +56,7 @@ export default function Project({ slug }) {
       />
 
       <nav className="project-nav" aria-label="Projects">
-        <a href={to("")}>← Home</a>
+        <a href={to("work")}>← Work</a>
         <a href={to(`projects/${d.next.slug}`)}>{d.next.label}</a>
       </nav>
     </div>
