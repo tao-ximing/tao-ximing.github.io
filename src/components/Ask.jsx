@@ -44,13 +44,15 @@ export default function Ask({ title, code, sourcePrefix, questions }) {
         {title}
       </h2>
       <Answer questions={questions} currentId={currentId} code={code} sourcePrefix={sourcePrefix} />
-      <div className="ask-buttons">
+      <ul className="ask-list">
         {questions.map((q) => (
-          <button key={q.id} type="button" aria-pressed={q.id === currentId} onClick={() => ask(q.id)}>
-            {q.q}
-          </button>
+          <li key={q.id}>
+            <button type="button" className="ask-inline" aria-pressed={q.id === currentId} onClick={() => ask(q.id)}>
+              {q.q}
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

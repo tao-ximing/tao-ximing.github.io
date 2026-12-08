@@ -86,7 +86,7 @@ export default function Flow({ graph }) {
   useEffect(() => {
     const el = bodyRef.current;
     if (!el) return undefined;
-    const measure = () => setWidth(Math.round(el.clientWidth) - 40);
+    const measure = () => setWidth(Math.round(el.clientWidth));
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
@@ -168,7 +168,7 @@ export default function Flow({ graph }) {
   ];
 
   return (
-    <section id="flow" className="card flow" aria-labelledby="flow-title">
+    <section id="flow" className="flow" aria-labelledby="flow-title">
       <div className="flow-head">
         <h2 id="flow-title">Data flow</h2>
         <span className="hint">Pick an input to run it</span>

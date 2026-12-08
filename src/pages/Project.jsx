@@ -9,30 +9,20 @@ export default function Project({ slug }) {
   const d = PROJECTS[slug.replace(/^projects\//, "")];
   return (
     <div className="project">
-      <section className="project-head">
-        <div className="intro">
-          <h1 tabIndex={-1} style={{ marginTop: 0 }}>{d.name}</h1>
-          <p className="summary">{d.summary}</p>
-          <p className="constraints">{d.constraints}</p>
-          <div className="chips">
-            {d.gear.map((g) => (
-              <span key={g} className="chip">
-                {g}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="stat-grid">
+      <header className="project-head">
+        <h1 tabIndex={-1}>{d.name}</h1>
+        <p>{d.summary}</p>
+        <p className="muted">{d.constraints}</p>
+        <p className="muted">Built with {d.gear.join(", ")}.</p>
+        <dl className="stats">
           {d.stats.map((s) => (
-            <div key={s.label} className="stat">
-              <div className="n" style={{ color: `var(--${s.tone || "ink"})` }}>
-                {s.n}
-              </div>
-              <div className="l">{s.label}</div>
+            <div key={s.label}>
+              <dt>{s.n}</dt>
+              <dd>{s.label}</dd>
             </div>
           ))}
-        </div>
-      </section>
+        </dl>
+      </header>
 
       <section aria-labelledby="glance-title">
         <h2 id="glance-title" className="section-title">
@@ -47,12 +37,7 @@ export default function Project({ slug }) {
 
       <Flow graph={d.graph} />
 
-      <Ask
-        title="Ask about this project"
-        code={d.code}
-        sourcePrefix="project doc / "
-        questions={d.qa}
-      />
+      <Ask title="Ask about this project" code={d.code} sourcePrefix="project doc / " questions={d.qa} />
 
       <nav className="project-nav" aria-label="Projects">
         <a href={to("work")}>← Work</a>
