@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { prefersReducedMotion } from "./a11y.js";
 import { ROUTE_TITLES, loadRoute, pathToSlug } from "./routes.js";
-import { assetBase, email, githubUrl, to } from "./shared/site.js";
+import TopBar from "./components/TopBar.jsx";
+import { assetBase } from "./shared/site.js";
 import "./styles.css";
 
 function runViewTransition(update) {
@@ -104,48 +105,12 @@ export default function App({ initialSlug, initialPage }) {
   }, []);
 
   return (
-    <div>
-      <SiteHeader slug={slug} />
+    <>
+      <TopBar slug={slug} />
       <main>
         {/* Keyed so a new route always remounts, even when two slugs share a page. */}
-        <Page key={slug} />
+        <Page key={slug} slug={slug} />
       </main>
-      <SiteFooter />
-    </div>
-  );
-}
-
-function SiteFooter() {
-  return (
-    <footer className="site-footer">
-      <div className="footer-identity">
-        <strong>Ximing Tao</strong>
-        <span>AI Engineer / Melbourne, Australia</span>
-      </div>
-      <nav className="footer-links" aria-label="Contact links">
-        <a href={`mailto:${email}`}>{email}</a>
-        <a href={githubUrl} target="_blank" rel="noreferrer">
-          GitHub
-        </a>
-        <a href={to("resume")}>Resume</a>
-      </nav>
-    </footer>
-  );
-}
-
-function SiteHeader({ slug }) {
-  const currentFor = (target) => (slug === target ? "page" : undefined);
-
-  return (
-    <header className="site-header">
-      <a href={to("")} className="brand" aria-label="Ximing Tao home">
-        <span>XT</span>
-        Ximing Tao
-      </a>
-      <nav aria-label="Main">
-        <a href={to("")} aria-current={currentFor("")}>Home</a>
-        <a href={to("resume")} aria-current={currentFor("resume")}>Resume</a>
-      </nav>
-    </header>
+    </>
   );
 }

@@ -1,0 +1,482 @@
+{
+ "code": "SOC",
+ "slug": "sales-order-copilot",
+ "name": "Sales Order Copilot",
+ "tag": "MAIN QUEST · CLEARED",
+ "summary": "A read-only Teams assistant for sales support to check policies, prices, MOQs, and pipeline failure reports. Copilot Studio writes replies; my Azure backend runs search and SQL.",
+ "constraints": "Constraints: read-only, no AX access, no time for SQL guardrails. Result: T-1 PostgreSQL, fixed SQL, and backend retrieval.",
+ "gear": [
+  "Copilot Studio",
+  "Microsoft Teams",
+  "Azure AI Search",
+  "PostgreSQL",
+  "SharePoint",
+  "Entra ID"
+ ],
+ "stats": [
+  {
+   "n": "19,000",
+   "label": "Customers in master data",
+   "tone": "ink"
+  },
+  {
+   "n": "50 → 5",
+   "label": "Chunks ranked, all 50 logged",
+   "tone": "accent"
+  },
+  {
+   "n": "T-1",
+   "label": "Master data sync lag",
+   "tone": "signal"
+  },
+  {
+   "n": "Top 3",
+   "label": "Native search, no scores",
+   "tone": "danger"
+  }
+ ],
+ "qa": [
+  {
+   "id": "what",
+   "q": "What does this thing do?",
+   "src": "End-to-end overview",
+   "text": "It’s a read-only Teams assistant for sales support covering policies and operational data. Copilot Studio handles chat; my Azure backend runs search and fixed SQL. Because it shares PostgreSQL with the order pipeline, staff check rejected POs and policies together."
+  },
+  {
+   "id": "hybrid",
+   "q": "Why not Copilot Studio’s built-in knowledge base?",
+   "src": "Native vs hybrid",
+   "text": "Cleaning SharePoint first gave the biggest jump; half the problem was the docs themselves. Even then, native search only returned the top 3 with no scores. My backend chunks by heading, filters active versions, reranks, and logs all 50 candidates."
+  },
+  {
+   "id": "nosql",
+   "q": "Why fixed SQL over RAG or text-to-SQL?",
+   "src": "Why not text-to-SQL",
+   "text": "MOQs and prices don’t belong in vector search: codes one digit apart look similar, and doc numbers go stale. Staff only ask a small set of data questions. Fixed parameterised SQL over read-only views stayed deterministic, and every UAT data test passed."
+  },
+  {
+   "id": "debug",
+   "q": "How do you trace a wrong answer?",
+   "src": "Logging & debugging",
+   "text": "Copilot Studio hides candidates and scores, so core-api logs all 50 before and after reranking. Missed top 50 means recall, missed top 5 means reranking, below 2 means threshold, right chunk means instructions. For fixed SQL, errors mean wrong tool or parameter."
+  },
+  {
+   "id": "pitfalls",
+   "q": "What edge cases needed careful handling?",
+   "src": "Edge cases",
+   "text": "Master data lacks units, so an MOQ of 12 is reported without guessing cartons or units. Across 19,000 customers, multiple matches return a pick list. Backend errors stay separate from 'not found' so staff don’t key orders into AX twice."
+  },
+  {
+   "id": "limits",
+   "q": "Can it replace AX?",
+   "src": "Still unsolved",
+   "text": "No impact numbers yet: I handed it over after UAT for a shadow-testing pilot. It won’t replace AX since master data syncs daily (T-1), stock data is missing, and it can’t write back. For now it’s a faster read-only entry point."
+  }
+ ],
+ "next": {
+  "slug": "property-legal-assistant",
+  "label": "Next: Property Legal Assistant →"
+ },
+ "figs": [
+  {
+   "kind": "split",
+   "title": "WHO DOES WHAT",
+   "aria": "Copilot Studio handles the chat; my backend finds the evidence and the numbers",
+   "cols": [
+    {
+     "title": "Copilot Studio",
+     "tone": "muted",
+     "items": [
+      "Understand the question",
+      "Split into tasks",
+      "Pick a tool",
+      "Write the answer"
+     ]
+    },
+    {
+     "title": "My backend",
+     "tone": "accent",
+     "items": [
+      "Verify Entra token",
+      "Hybrid search + rerank",
+      "Log all 50 candidates",
+      "Fixed SQL on master data"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "funnel",
+   "title": "ONE POLICY SEARCH",
+   "aria": "50 candidates from keyword plus vector search, top 5 after rerank, then anything under 2 out of 4 is dropped",
+   "steps": [
+    {
+     "n": "50",
+     "label": "Candidates, BM25 + vector",
+     "w": 100,
+     "tone": "line"
+    },
+    {
+     "n": "5",
+     "label": "Top 5 after rerank",
+     "w": 45,
+     "tone": "accent"
+    },
+    {
+     "n": "≥ 2",
+     "label": "Score floor, out of 4",
+     "w": 25,
+     "tone": "signal"
+    }
+   ]
+  },
+  {
+   "kind": "branch",
+   "title": "WORDS VS NUMBERS",
+   "aria": "Policies go to search, numbers go to fixed SQL, and weak evidence returns no answer",
+   "from": "A question from Teams",
+   "outs": [
+    {
+     "k": "Policy",
+     "v": "Hybrid search",
+     "tone": "accent"
+    },
+    {
+     "k": "Price, MOQ",
+     "v": "Fixed SQL, never search",
+     "tone": "signal"
+    },
+    {
+     "k": "All < 2",
+     "v": "“No reliable evidence”",
+     "tone": "danger"
+    }
+   ]
+  }
+ ],
+ "graph": {
+  "inboxTitle": "ASKED IN TEAMS",
+  "cols": [
+   [
+    "studio"
+   ],
+   [
+    "api"
+   ],
+   [
+    "sql",
+    "search"
+   ],
+   [
+    "rank"
+   ],
+   [
+    "answer"
+   ]
+  ],
+  "nodes": {
+   "studio": {
+    "kind": "COPILOT STUDIO",
+    "title": "Understand",
+    "sub": "pick a tool"
+   },
+   "api": {
+    "kind": "ENTRA ID",
+    "title": "core-api",
+    "sub": "verify token"
+   },
+   "sql": {
+    "kind": "POSTGRES",
+    "title": "Master data",
+    "sub": "fixed SQL"
+   },
+   "search": {
+    "kind": "AI SEARCH",
+    "title": "Policy search",
+    "sub": "BM25 + vector"
+   },
+   "rank": {
+    "kind": "RERANK",
+    "title": "Top 5",
+    "sub": "drop score < 2"
+   },
+   "answer": {
+    "kind": "COPILOT STUDIO",
+    "title": "Answer",
+    "sub": "with sources"
+   }
+  },
+  "edges": [
+   [
+    "studio",
+    "api"
+   ],
+   [
+    "api",
+    "sql"
+   ],
+   [
+    "api",
+    "search"
+   ],
+   [
+    "search",
+    "rank"
+   ],
+   [
+    "sql",
+    "answer"
+   ],
+   [
+    "rank",
+    "answer"
+   ]
+  ],
+  "cases": [
+   {
+    "tag": "DATA",
+    "name": "MOQ for an item?",
+    "meta": "a number",
+    "steps": [
+     {
+      "n": "studio",
+      "lines": [
+       [
+        "tool: SQL",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "question"
+     },
+     {
+      "n": "api",
+      "lines": [
+       [
+        "token valid",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "request"
+     },
+     {
+      "n": "sql",
+      "lines": [
+       [
+        "MOQ 12, no unit",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "query"
+     },
+     {
+      "n": "answer",
+      "lines": [
+       [
+        "“12” · synced T-1",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "JSON"
+     }
+    ]
+   },
+   {
+    "tag": "POLICY",
+    "name": "MOQ not met?",
+    "meta": "a policy",
+    "steps": [
+     {
+      "n": "studio",
+      "lines": [
+       [
+        "tool: search",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "question"
+     },
+     {
+      "n": "api",
+      "lines": [
+       [
+        "token valid",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "request"
+     },
+     {
+      "n": "search",
+      "lines": [
+       [
+        "50 candidates",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "query"
+     },
+     {
+      "n": "rank",
+      "lines": [
+       [
+        "top 5 kept",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "50 chunks"
+     },
+     {
+      "n": "answer",
+      "lines": [
+       [
+        "cites doc + date",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "5 chunks"
+     }
+    ]
+   },
+   {
+    "tag": "POLICY",
+    "name": "Unwritten rule?",
+    "meta": "not in any doc",
+    "steps": [
+     {
+      "n": "studio",
+      "lines": [
+       [
+        "tool: search",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "question"
+     },
+     {
+      "n": "api",
+      "lines": [
+       [
+        "token valid",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "request"
+     },
+     {
+      "n": "search",
+      "lines": [
+       [
+        "50 candidates",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "query"
+     },
+     {
+      "n": "rank",
+      "lines": [
+       [
+        "all below 2",
+        "bad"
+       ]
+      ],
+      "end": "blocked",
+      "tone": "accent",
+      "token": "50 chunks"
+     },
+     {
+      "n": "answer",
+      "lines": [
+       [
+        "“no reliable evidence”",
+        "warn"
+       ]
+      ],
+      "end": "done",
+      "tone": "signal",
+      "token": "0 chunks"
+     }
+    ]
+   },
+   {
+    "tag": "DATA",
+    "name": "Orders for Bayside?",
+    "meta": "name clash",
+    "steps": [
+     {
+      "n": "studio",
+      "lines": [
+       [
+        "tool: SQL",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "question"
+     },
+     {
+      "n": "api",
+      "lines": [
+       [
+        "token valid",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "request"
+     },
+     {
+      "n": "sql",
+      "lines": [
+       [
+        "2+ customers",
+        "warn"
+       ]
+      ],
+      "end": "warn",
+      "tone": "accent",
+      "token": "query"
+     },
+     {
+      "n": "answer",
+      "lines": [
+       [
+        "“which one?”",
+        "info"
+       ]
+      ],
+      "end": "done",
+      "tone": "signal",
+      "token": "candidates"
+     }
+    ]
+   }
+  ]
+ }
+}

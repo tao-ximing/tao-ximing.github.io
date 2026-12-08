@@ -9,7 +9,4 @@ export default defineConfig(({ isSsrBuild }) => ({
     // modulepreload hints.
     manifest: !isSsrBuild,
   },
-  ssr: {
-    noExternal: ["framer-motion", "lucide-react"],
-  },
 }));

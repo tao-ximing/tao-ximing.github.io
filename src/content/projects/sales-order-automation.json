@@ -1,0 +1,466 @@
+{
+ "code": "SOA",
+ "slug": "sales-order-automation",
+ "name": "Sales Order Automation",
+ "tag": "MAIN QUEST · CLEARED",
+ "summary": "Sales support used to copy emailed orders into AX by hand. Now the system extracts, validates, and drops a CSV onto SFTP for AX to pull.",
+ "constraints": "Constraints: no server installs, no database access. I hooked in from outside: emails in, CSVs out, core system untouched.",
+ "gear": [
+  "Power Automate",
+  "Azure Container Apps",
+  "Service Bus",
+  "PostgreSQL",
+  "Document Intelligence",
+  "SharePoint",
+  "Zendesk"
+ ],
+ "stats": [
+  {
+   "n": "200",
+   "label": "Pilot orders",
+   "tone": "ink"
+  },
+  {
+   "n": "70%",
+   "label": "Fully automated",
+   "tone": "accent"
+  },
+  {
+   "n": "25%",
+   "label": "Flagged for humans",
+   "tone": "signal"
+  },
+  {
+   "n": "5%",
+   "label": "Misread, rejected by AX",
+   "tone": "danger"
+  }
+ ],
+ "qa": [
+  {
+   "id": "what",
+   "q": "What does this thing do?",
+   "src": "End-to-end overview",
+   "text": "It reads emailed order attachments, extracts and validates the order, and drops a CSV onto SFTP for AX to pull. The client estimated doing that by hand took around two hours per person per day."
+  },
+  {
+   "id": "split",
+   "q": "Power Automate vs backend: who does what?",
+   "src": "PA vs backend split",
+   "text": "Logic started in PA, where one order took at least a minute and a half and couldn’t be debugged. I moved all logic into backend APIs. Now PA only handles emails, attachments, and tickets, and never reruns."
+  },
+  {
+   "id": "rule",
+   "q": "What does validation check?",
+   "src": "Validation is the core",
+   "text": "It checks unit price against discounted standard price, then checks line totals: within 10% flags a miscalculation, way off flags a unit mix-up. It also checks MOQ multiples and rejects negatives. AX handles stock, since I can’t get real-time AX data."
+  },
+  {
+   "id": "five",
+   "q": "What went wrong in that 5%?",
+   "src": "Still unsolved",
+   "text": "Mostly customers with similar addresses where matching picked the wrong one and validation passed. AX rejected every one in the 200-order pilot, but I can’t rely on rules I can’t see. Next fix: don’t auto-pick when top match scores are close."
+  },
+  {
+   "id": "rerun",
+   "q": "How do you rerun failed orders?",
+   "src": "Failures & reruns",
+   "text": "PA never reruns because it replays stale trigger data after external state has moved on. The backend logs every step and resumes from where it stopped. If unsure, it hands off to a human, no worse than before."
+  },
+  {
+   "id": "next",
+   "q": "What would you change next?",
+   "src": "Discussed, not shipped",
+   "text": "Drop PA and subscribe to the shared inbox via Graph API so the whole pipeline is debuggable and rerunnable. That needed an Entra app permission the client wouldn’t grant. I’d also add dead-letter queue alerts and temp-name SFTP uploads."
+  }
+ ],
+ "next": {
+  "slug": "sales-order-copilot",
+  "label": "Next: Sales Order Copilot →"
+ },
+ "figs": [
+  {
+   "kind": "stack",
+   "title": "200 PILOT ORDERS",
+   "aria": "Of 200 pilot orders, 70% ran fully automatically, 25% were correctly sent to a person, 5% were misread and rejected by AX",
+   "segs": [
+    {
+     "v": 70,
+     "label": "Fully automatic",
+     "tone": "accent"
+    },
+    {
+     "v": 25,
+     "label": "Problem found, sent to a person",
+     "tone": "signal"
+    },
+    {
+     "v": 5,
+     "label": "Misread, rejected by AX",
+     "tone": "danger"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "title": "WHO DOES WHAT",
+   "aria": "Power Automate only moves mail and files; the backend does all the logic",
+   "cols": [
+    {
+     "title": "Power Automate",
+     "tone": "muted",
+     "items": [
+      "Receive email",
+      "Save attachment",
+      "Submit to API",
+      "Poll status",
+      "Move email",
+      "Open ticket"
+     ]
+    },
+    {
+     "title": "My backend",
+     "tone": "accent",
+     "items": [
+      "Classify",
+      "Extract",
+      "Validate (rules only)",
+      "Build CSV",
+      "Log every step",
+      "Rerun from any step"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "branch",
+   "title": "LINE TOTAL CHECK",
+   "aria": "Unit price times quantity compared with the line total: equal passes, within 10 percent is a customer maths error, far off is a unit mix-up",
+   "from": "Unit price × qty vs line total",
+   "outs": [
+    {
+     "k": "Equal",
+     "v": "Next rule",
+     "tone": "accent"
+    },
+    {
+     "k": "Off ≤ 10%",
+     "v": "Customer’s maths",
+     "tone": "signal"
+    },
+    {
+     "k": "Way off",
+     "v": "Wrong unit (V5)",
+     "tone": "danger"
+    }
+   ]
+  }
+ ],
+ "graph": {
+  "inboxTitle": "ORDER INBOX",
+  "cols": [
+   [
+    "classify"
+   ],
+   [
+    "pdf",
+    "excel"
+   ],
+   [
+    "gate"
+   ],
+   [
+    "sftp",
+    "human"
+   ]
+  ],
+  "nodes": {
+   "classify": {
+    "kind": "LLM",
+    "title": "Classify",
+    "sub": "order or not?"
+   },
+   "pdf": {
+    "kind": "OCR + LLM",
+    "title": "PDF lane",
+    "sub": "read · verify · match"
+   },
+   "excel": {
+    "kind": "TEMPLATE",
+    "title": "Excel lane",
+    "sub": "detect · parse"
+   },
+   "gate": {
+    "kind": "RULES",
+    "title": "Validation",
+    "sub": "no LLM here"
+   },
+   "sftp": {
+    "kind": "HANDOFF",
+    "title": "CSV → AX",
+    "sub": "via SFTP"
+   },
+   "human": {
+    "kind": "HUMAN",
+    "title": "Sales support",
+    "sub": "Zendesk ticket"
+   }
+  },
+  "edges": [
+   [
+    "classify",
+    "pdf"
+   ],
+   [
+    "classify",
+    "excel"
+   ],
+   [
+    "pdf",
+    "gate"
+   ],
+   [
+    "excel",
+    "gate"
+   ],
+   [
+    "gate",
+    "sftp"
+   ],
+   [
+    "gate",
+    "human"
+   ],
+   [
+    "excel",
+    "human"
+   ]
+  ],
+  "cases": [
+   {
+    "tag": "PDF",
+    "name": "Harbourline Living",
+    "meta": "PO-88231.pdf",
+    "steps": [
+     {
+      "n": "classify",
+      "lines": [
+       [
+        "purchase order",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "PO-88231.pdf"
+     },
+     {
+      "n": "pdf",
+      "lines": [
+       [
+        "7 fields read",
+        "ok"
+       ],
+       [
+        "19,000 → 1 match",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "order"
+     },
+     {
+      "n": "gate",
+      "lines": [
+       [
+        "price",
+        "ok"
+       ],
+       [
+        "line total · MOQ",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "JSON"
+     },
+     {
+      "n": "sftp",
+      "lines": [
+       [
+        "CSV · 3 lines",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "CSV"
+     }
+    ]
+   },
+   {
+    "tag": "XLSX",
+    "name": "Northgate Trading",
+    "meta": "wrong unit",
+    "steps": [
+     {
+      "n": "classify",
+      "lines": [
+       [
+        "purchase order",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "po_0731.xlsx"
+     },
+     {
+      "n": "excel",
+      "lines": [
+       [
+        "template 3 of 8",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "order"
+     },
+     {
+      "n": "gate",
+      "lines": [
+       [
+        "price",
+        "ok"
+       ],
+       [
+        "V5 line total off",
+        "bad"
+       ]
+      ],
+      "end": "blocked",
+      "tone": "accent",
+      "token": "JSON"
+     },
+     {
+      "n": "human",
+      "lines": [
+       [
+        "draft email",
+        "info"
+       ],
+       [
+        "ticket opened",
+        "info"
+       ]
+      ],
+      "end": "done",
+      "tone": "signal",
+      "token": "ticket"
+     }
+    ]
+   },
+   {
+    "tag": "PDF",
+    "name": "Riverstone Co.",
+    "meta": "a return slip",
+    "steps": [
+     {
+      "n": "classify",
+      "lines": [
+       [
+        "called it an order",
+        "warn"
+       ]
+      ],
+      "end": "warn",
+      "tone": "accent",
+      "token": "return.pdf"
+     },
+     {
+      "n": "pdf",
+      "lines": [
+       [
+        "fields read",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "order"
+     },
+     {
+      "n": "gate",
+      "lines": [
+       [
+        "V7 negative qty",
+        "bad"
+       ]
+      ],
+      "end": "blocked",
+      "tone": "accent",
+      "token": "JSON"
+     },
+     {
+      "n": "human",
+      "lines": [
+       [
+        "ticket opened",
+        "info"
+       ]
+      ],
+      "end": "done",
+      "tone": "signal",
+      "token": "ticket"
+     }
+    ]
+   },
+   {
+    "tag": "XLSX",
+    "name": "Maple & March",
+    "meta": "new sender",
+    "steps": [
+     {
+      "n": "classify",
+      "lines": [
+       [
+        "purchase order",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "form_v2.xlsx"
+     },
+     {
+      "n": "excel",
+      "lines": [
+       [
+        "no template",
+        "bad"
+       ]
+      ],
+      "end": "blocked",
+      "tone": "accent",
+      "token": "order"
+     },
+     {
+      "n": "human",
+      "lines": [
+       [
+        "left for staff",
+        "info"
+       ]
+      ],
+      "end": "done",
+      "tone": "signal",
+      "token": "email"
+     }
+    ]
+   }
+  ]
+ }
+}

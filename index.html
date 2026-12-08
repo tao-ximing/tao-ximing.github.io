@@ -3,26 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fbfcff" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta
       name="description"
-      content="Ximing Tao, AI Engineer building reliable AI workflows for messy business operations."
+      content="Ximing Tao builds AI workflows and business systems that turn messy processes into things you can trace and rerun."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Ximing Tao | AI Workflow Systems" />
+    <meta property="og:title" content="Ximing Tao" />
     <meta
       property="og:description"
-      content="Reliable AI systems for real-world business workflows: document intelligence, RAG, workflow automation, and human-in-the-loop review."
+      content="Ximing Tao builds AI workflows and business systems that turn messy processes into things you can trace and rerun."
     />
     <meta property="og:url" content="https://tao-ximing.github.io/" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Ximing Tao | AI Workflow Systems" />
+    <meta name="twitter:title" content="Ximing Tao" />
     <meta
       name="twitter:description"
-      content="Reliable AI systems for real-world business workflows: document intelligence, RAG, workflow automation, and human-in-the-loop review."
+      content="Ximing Tao builds AI workflows and business systems that turn messy processes into things you can trace and rerun."
     />
-    <title>Ximing Tao | AI Workflow Systems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Paint a palette saved on /palette before first render (same maths as src/theme.js).
+      try {
+        var p = JSON.parse(localStorage.getItem("xt-palette") || "null");
+        if (p && /^#[0-9a-f]{6}$/i.test(p.bg)) {
+          var s = document.documentElement.style;
+          var on = function (h) {
+            var n = parseInt(h.slice(1), 16);
+            var l = [n >> 16, (n >> 8) & 255, n & 255]
+              .map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); })
+              .reduce(function (a, x, i) { return a + x * [0.2126, 0.7152, 0.0722][i]; }, 0);
+            return l > 0.18 ? "#141414" : "#ffffff";
+          };
+          for (var k in p) s.setProperty("--" + k, p[k]);
+          s.setProperty("--on-accent", on(p.accent));
+          s.setProperty("--on-signal", on(p.signal));
+          s.setProperty("--on-danger", on(p.danger));
+          s.setProperty("--on-ink", on(p.ink));
+        }
+      } catch (e) {}
+    </script>
+    <title>Ximing Tao</title>
   </head>
   <body>
     <div id="root"><!--app-html--></div>

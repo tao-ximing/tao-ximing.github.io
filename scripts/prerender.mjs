@@ -11,42 +11,24 @@ const { render, pageFileFor } = await import(pathToFileURL(path.join(root, "dist
 const BASE = "/";
 const SITE = "https://tao-ximing.github.io/";
 
+const readJson = (file) => JSON.parse(readFileSync(path.join(root, "src", "content", file), "utf8"));
+const home = readJson("home.json");
+const PROJECT_SLUGS = ["sales-order-automation", "sales-order-copilot", "property-legal-assistant", "school-management"];
+
 const ROUTES = [
   {
     slug: "",
-    title: "Ximing Tao | AI Workflow Systems",
-    description:
-      "Reliable AI systems for real-world business workflows: document intelligence, RAG, workflow automation, and human-in-the-loop review.",
+    title: "Ximing Tao",
+    description: `Ximing Tao ${home.tagline.replace(/^I /, "")}`,
   },
+  ...PROJECT_SLUGS.map((slug) => {
+    const project = readJson(`projects/${slug}.json`);
+    return { slug: `projects/${slug}`, title: `${project.name} · Ximing Tao`, description: project.summary };
+  }),
   {
-    slug: "resume",
-    title: "Resume | Ximing Tao",
-    description:
-      "Production-focused AI Engineer with 5 years of experience across agentic workflow automation, retrieval, document intelligence, structured extraction, and LLM evaluation.",
-  },
-  {
-    slug: "projects/orderops",
-    title: "Sales Order Automation | Ximing Tao",
-    description:
-      "Interactive case study: a hybrid AI-deterministic sales order automation platform. 95% extraction accuracy, 70% of eligible orders fully automated, every AI step wrapped in deterministic validation.",
-  },
-  {
-    slug: "projects/knowledgeguard",
-    title: "Legal QA Pipeline | Ximing Tao",
-    description:
-      "Grounded legal Q&A that routes enquiries to verified, versioned answer records with multi-LLM routing, confidence gates, and human fallback.",
-  },
-  {
-    slug: "projects/docparse",
-    title: "Document Intelligence Platform | Ximing Tao",
-    description:
-      "PaddleOCR-based layout analysis for complex business documents: 65% baseline to 92% post-processed accuracy, cutting cloud API reliance by 60%.",
-  },
-  {
-    slug: "projects/clinicflow",
-    title: "Clinical Workflow App | Ximing Tao",
-    description:
-      "A clinician-in-the-loop application for patient management, movement assessments, and approval-controlled patient reports.",
+    slug: "palette",
+    title: "Palette console · Ximing Tao",
+    description: "Recolour this site: pick a preset or tune each colour, with live WCAG contrast checks.",
   },
 ];
 

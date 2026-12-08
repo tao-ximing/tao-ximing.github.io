@@ -1,0 +1,437 @@
+{
+ "code": "SMS",
+ "slug": "school-management",
+ "name": "School Management",
+ "tag": "SIDE QUEST · CLEARED",
+ "summary": "I replaced campus Excel files and WeChat groups for a Melbourne coding school. One system now runs scheduling, lesson credits, and tickets across Box Hill and Glen Waverley.",
+ "constraints": "Constraints: payments stayed on POS, clock-in used old PCs, and cheap hosting meant one EC2 box without Redis.",
+ "gear": [
+  "React",
+  "Node.js",
+  "PostgreSQL",
+  "AWS EC2",
+  "WeChat Mini Program",
+  "Cloudflare R2",
+  "AWS SNS"
+ ],
+ "stats": [
+  {
+   "n": "200–300",
+   "label": "Users across 2 campuses",
+   "tone": "ink"
+  },
+  {
+   "n": "1",
+   "label": "EC2 box (app, Postgres)",
+   "tone": "accent"
+  },
+  {
+   "n": "3",
+   "label": "Notification channels",
+   "tone": "signal"
+  },
+  {
+   "n": "1 day",
+   "label": "Max loss (daily dump)",
+   "tone": "danger"
+  }
+ ],
+ "qa": [
+  {
+   "id": "what",
+   "q": "What does this thing do?",
+   "src": "End-to-end overview",
+   "text": "It runs scheduling, credits, and tickets for 200 to 300 users across Box Hill and Glen Waverley. Staff use a React portal; parents and teachers use a WeChat mini-program. It tracks classes and credits, while money stays on POS."
+  },
+  {
+   "id": "clean",
+   "q": "Why clean spreadsheets before building features?",
+   "src": "Migration & data cleaning",
+   "text": "Old campus PCs held conflicting Excel files, with teachers counted twice across campuses. I imported every sheet raw into PostgreSQL with filename and row number intact so cleaning could rerun. Unreconciled rows went to the owner, recorded as opening-balance ledger entries."
+  },
+  {
+   "id": "db",
+   "q": "How do you stop double bookings and tampering?",
+   "src": "Database rules & concurrency",
+   "text": "I put the rules in PostgreSQL instead of trusting app code. Exclusion constraints block teacher and student clashes using timestamptz for Melbourne daylight saving, and conditional UPDATE guards the last seat. The app role cannot UPDATE or DELETE the append-only ledger."
+  },
+  {
+   "id": "clock",
+   "q": "Why not deduct credits on clock-in?",
+   "src": "Attendance & settlement",
+   "text": "Absent students never tap in, so deducting on tap misses absences and repeat taps double-charge. A post-class job checks bookings, 24-hour leaves, and polled taps before appending ledger entries. Missing clock-in data pauses as pending for staff to check."
+  },
+  {
+   "id": "infra",
+   "q": "Why one EC2 box without Redis or RDS?",
+   "src": "Hosting & trade-offs",
+   "text": "For 200 to 300 users, PostgreSQL handles concurrency and an outbox with FOR UPDATE SKIP LOCKED, avoiding Redis. Daily pg_dump to Cloudflare R2 risks up to a day of data loss. Next time I'd push for RDS, because nobody runs pg_restore after handover."
+  },
+  {
+   "id": "gaps",
+   "q": "What's still missing or unproven?",
+   "src": "Still unsolved",
+   "text": "I have no hard metrics after handing over the AWS account; the owner just says it saves admin time. Opening balances rely on his sign-off, and waitlists don't auto-promote. With more budget, I'd add WAL archiving, backup alerts, and restore drills."
+  }
+ ],
+ "next": {
+  "slug": "sales-order-automation",
+  "label": "Next: Sales Order Automation →"
+ },
+ "figs": [
+  {
+   "kind": "eq",
+   "title": "AVAILABLE CREDITS",
+   "aria": "Available credits equal the ledger balance minus booked but not yet taken, minus credits frozen for a refund",
+   "terms": [
+    {
+     "label": "Ledger balance",
+     "tone": "ink"
+    },
+    {
+     "op": "−",
+     "label": "Booked, not yet taken",
+     "tone": "ink"
+    },
+    {
+     "op": "−",
+     "label": "Frozen for refund",
+     "tone": "ink"
+    },
+    {
+     "op": "=",
+     "label": "Available",
+     "tone": "accent",
+     "result": true
+    }
+   ]
+  },
+  {
+   "kind": "branch",
+   "title": "TWO STAFF, ONE LAST SEAT",
+   "aria": "A conditional update lets only one booking through; the other gets zero rows and sees the class is full",
+   "from": "UPDATE … WHERE booked < capacity",
+   "outs": [
+    {
+     "k": "Staff A",
+     "v": "1 row → booked",
+     "tone": "accent"
+    },
+    {
+     "k": "Staff B",
+     "v": "0 rows → “class full”",
+     "tone": "danger"
+    }
+   ]
+  },
+  {
+   "kind": "states",
+   "title": "REFUND TICKET",
+   "aria": "Refund ticket states: pending approval, approved with credits frozen, in progress once claimed, to verify after the POS number is logged, done",
+   "states": [
+    {
+     "k": "Pending",
+     "v": "owner decides",
+     "tone": "line"
+    },
+    {
+     "k": "Approved",
+     "v": "credits frozen",
+     "tone": "line"
+    },
+    {
+     "k": "In progress",
+     "v": "claimed, at POS",
+     "tone": "signal"
+    },
+    {
+     "k": "To verify",
+     "v": "POS ID logged",
+     "tone": "line"
+    },
+    {
+     "k": "Done",
+     "v": "ledger written",
+     "tone": "accent"
+    }
+   ]
+  }
+ ],
+ "graph": {
+  "inboxTitle": "STAFF ACTIONS",
+  "cols": [
+   [
+    "book",
+    "ticket"
+   ],
+   [
+    "guard",
+    "approve"
+   ],
+   [
+    "hold",
+    "pos"
+   ],
+   [
+    "ledger"
+   ]
+  ],
+  "nodes": {
+   "book": {
+    "kind": "STAFF",
+    "title": "Book",
+    "sub": "web portal"
+   },
+   "guard": {
+    "kind": "POSTGRES",
+    "title": "Constraints",
+    "sub": "clash · seat · dupe"
+   },
+   "hold": {
+    "kind": "LEDGER",
+    "title": "Hold",
+    "sub": "not deducted yet"
+   },
+   "ticket": {
+    "kind": "STAFF",
+    "title": "Refund ticket",
+    "sub": "reason · amount"
+   },
+   "approve": {
+    "kind": "OWNER",
+    "title": "Approve",
+    "sub": "freeze credits"
+   },
+   "pos": {
+    "kind": "POS",
+    "title": "Refund",
+    "sub": "claim first"
+   },
+   "ledger": {
+    "kind": "LEDGER",
+    "title": "Append",
+    "sub": "never updated"
+   }
+  },
+  "edges": [
+   [
+    "book",
+    "guard"
+   ],
+   [
+    "guard",
+    "hold"
+   ],
+   [
+    "hold",
+    "ledger"
+   ],
+   [
+    "ticket",
+    "approve"
+   ],
+   [
+    "approve",
+    "pos"
+   ],
+   [
+    "pos",
+    "ledger"
+   ]
+  ],
+  "cases": [
+   {
+    "tag": "BOOK",
+    "name": "Saturday class",
+    "meta": "one student",
+    "steps": [
+     {
+      "n": "book",
+      "lines": [
+       [
+        "student + class",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "booking"
+     },
+     {
+      "n": "guard",
+      "lines": [
+       [
+        "no clash",
+        "ok"
+       ],
+       [
+        "seat free",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "insert"
+     },
+     {
+      "n": "hold",
+      "lines": [
+       [
+        "1 credit held",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "booking"
+     },
+     {
+      "n": "ledger",
+      "lines": [
+       [
+        "after class: −1",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "settle"
+     }
+    ]
+   },
+   {
+    "tag": "BOOK",
+    "name": "The last seat",
+    "meta": "two staff at once",
+    "steps": [
+     {
+      "n": "book",
+      "lines": [
+       [
+        "A and B submit",
+        "info"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "2 bookings"
+     },
+     {
+      "n": "guard",
+      "lines": [
+       [
+        "A: 1 row",
+        "ok"
+       ],
+       [
+        "B: 0 rows · full",
+        "bad"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "2 updates"
+     },
+     {
+      "n": "hold",
+      "lines": [
+       [
+        "A held",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "A only"
+     }
+    ]
+   },
+   {
+    "tag": "BOOK",
+    "name": "Teacher clash",
+    "meta": "double-booked",
+    "steps": [
+     {
+      "n": "book",
+      "lines": [
+       [
+        "class + teacher",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "class"
+     },
+     {
+      "n": "guard",
+      "lines": [
+       [
+        "teacher overlap",
+        "bad"
+       ]
+      ],
+      "end": "blocked",
+      "tone": "accent",
+      "token": "insert"
+     }
+    ]
+   },
+   {
+    "tag": "REFUND",
+    "name": "Refund request",
+    "meta": "parent asks",
+    "steps": [
+     {
+      "n": "ticket",
+      "lines": [
+       [
+        "reason · amount",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "ticket"
+     },
+     {
+      "n": "approve",
+      "lines": [
+       [
+        "credits frozen",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "ticket"
+     },
+     {
+      "n": "pos",
+      "lines": [
+       [
+        "claimed · paid",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "claimed"
+     },
+     {
+      "n": "ledger",
+      "lines": [
+       [
+        "refund appended",
+        "ok"
+       ]
+      ],
+      "end": "done",
+      "tone": "accent",
+      "token": "POS ID"
+     }
+    ]
+   }
+  ]
+ }
+}

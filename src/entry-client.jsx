@@ -16,6 +16,12 @@ if (window.location.hash.startsWith("#/")) {
 
 async function mount() {
   const slug = pathToSlug(window.location.pathname);
+  // Old aliases and unknown paths show their canonical URL.
+  if (window.location.pathname.replace(/\/+$/, "") !== (base + slug).replace(/\/+$/, "")) {
+    window.history.replaceState(null, "", base + slug + window.location.hash);
+    // Whatever markup was served belongs to a different URL.
+    redirected = true;
+  }
   // Resolved before hydrating so the first client render matches the
   // prerendered markup synchronously.
   const page = await loadRoute(slug);
