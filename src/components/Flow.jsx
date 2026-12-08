@@ -170,7 +170,7 @@ export default function Flow({ graph }) {
   return (
     <section id="flow" className="card flow" aria-labelledby="flow-title">
       <div className="flow-head">
-        <h2 id="flow-title">DATA FLOW</h2>
+        <h2 id="flow-title">Data flow</h2>
         <span className="hint">Pick an input to run it</span>
         <span className="controls">
           <button type="button" className="btn" onClick={() => pick(caseIndex)}>

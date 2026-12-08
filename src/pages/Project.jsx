@@ -11,10 +11,7 @@ export default function Project({ slug }) {
     <div className="project">
       <section className="project-head">
         <div className="intro">
-          <div className="pixel muted" style={{ fontSize: 12 }}>
-            {d.tag}
-          </div>
-          <h1 tabIndex={-1}>{d.name}</h1>
+          <h1 tabIndex={-1} style={{ marginTop: 0 }}>{d.name}</h1>
           <p className="summary">{d.summary}</p>
           <p className="constraints">{d.constraints}</p>
           <div className="chips">
@@ -38,8 +35,8 @@ export default function Project({ slug }) {
       </section>
 
       <section aria-labelledby="glance-title">
-        <h2 id="glance-title" className="pixel" style={{ margin: 0, fontSize: 14, fontWeight: 400 }}>
-          AT A GLANCE
+        <h2 id="glance-title" className="section-title">
+          At a glance
         </h2>
         <div className="figs">
           {d.figs.map((f) => (
@@ -51,8 +48,8 @@ export default function Project({ slug }) {
       <Flow graph={d.graph} />
 
       <Ask
-        title="ASK · ABOUT THIS PROJECT"
-        note="Answers come from project docs, not an LLM"
+        title="Ask about this project"
+        note="Pre-written from the project docs"
         code={d.code}
         sourcePrefix="project doc / "
         questions={d.qa}

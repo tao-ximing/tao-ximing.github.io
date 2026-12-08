@@ -1,8 +1,5 @@
 {
  "tagline": "I build AI workflows and business systems that turn messy processes into things you can trace and rerun.",
- "class": "Class: Systems Builder",
- "alignment": "Alignment: Lawful (Rules First)",
- "passive": "Passive [Human Fallback]: Never gamble when unsure. Send it back.",
  "essays": [
   {
    "title": "Don’t Use Search for Numbers",
@@ -17,128 +14,85 @@
    "kind": "Note"
   }
  ],
- "stats": [
-  {
-   "name": "Rule validation",
-   "n": 2
-  },
-  {
-   "name": "Retrieval / RAG",
-   "n": 2
-  },
-  {
-   "name": "LLM orchestration",
-   "n": 3
-  },
-  {
-   "name": "PostgreSQL",
-   "n": 4
-  },
-  {
-   "name": "Eval design",
-   "n": 1
-  },
-  {
-   "name": "Data cleaning",
-   "n": 1
-  }
- ],
- "askNote": "No LLM attached: I wrote every answer myself",
- "askFooter": "Project-specific questions live on each project page.",
+ "askNote": "Pre-written, not generated",
  "questions": [
   {
    "id": "whoami",
-   "g": 0,
    "q": "Who are you?",
    "src": "Intro",
-   "text": "I build AI workflows and business systems. I trust rules, stay sceptical of LLMs, and like things I can rerun from the middle. This site holds my projects, technical reports, notes, and things I tinker with after work."
+   "text": "I build AI workflows and business systems. I trust rules, stay sceptical of LLMs, and like things I can rerun from the middle. This site holds my projects, technical reports, notes, and things I tinker with after work.",
+   "phrase": "who I am"
   },
   {
    "id": "rule",
-   "g": 0,
    "q": "What principles do you work by?",
    "src": "Across all four projects",
-   "text": "Use rules wherever rules work. Save LLMs for the genuinely ambiguous bits. Never look up numbers via search; pull them from master data. Let the database block conflicts instead of relying on people to catch them. If the system isn’t sure, it doesn’t touch it. Worst case, it goes back to a human."
+   "text": "Use rules wherever rules work. Save LLMs for the genuinely ambiguous bits. Never look up numbers via search; pull them from master data. Let the database block conflicts instead of relying on people to catch them. If the system isn’t sure, it doesn’t touch it. Worst case, it goes back to a human.",
+   "phrase": "the rules I work by"
   },
   {
    "id": "nollm",
-   "g": 0,
    "q": "Why isn’t this site hooked up to an AI?",
    "src": "Site design",
-   "text": "Because the answers I have are already fixed. Plugging in a model costs money, needs abuse protection, and might put words in my mouth. So these are pre-written answers served straight up. If your question isn’t here, email me."
+   "text": "Because the answers I have are already fixed. Plugging in a model costs money, needs abuse protection, and might put words in my mouth. So these are pre-written answers served straight up. If your question isn’t here, email me.",
+   "phrase": "why this site has no AI"
   },
   {
    "id": "fail",
-   "g": 0,
    "q": "Ever messed one up?",
    "src": "Property Legal Assistant / Looking back",
-   "text": "Yes. The Property Legal Assistant assumed every message had only one intent. I felt that was wrong at the time, couldn’t find a clean fix, and we needed to ship. If I rebuilt it, I’d split intents first. Still writing up the post-mortem."
+   "text": "Yes. The Property Legal Assistant assumed every message had only one intent. I felt that was wrong at the time, couldn’t find a clean fix, and we needed to ship. If I rebuilt it, I’d split intents first. Still writing up the post-mortem.",
+   "phrase": "a project I'd redo"
   },
   {
    "id": "log",
-   "g": 1,
    "q": "What are you writing lately?",
    "src": "Writing / Drafts",
-   "text": "Working on three drafts right now: \"Don’t Use Search for Numbers\", \"Let the Database Block Conflicts\", and \"One Sentence, One Intent?\"."
+   "text": "Working on three drafts right now: \"Don’t Use Search for Numbers\", \"Let the Database Block Conflicts\", and \"One Sentence, One Intent?\".",
+   "phrase": "what I'm writing"
   },
   {
    "id": "bag",
-   "g": 1,
    "q": "What do you do after work?",
    "src": "Side projects",
-   "text": "Only one thing in the bag so far: Home KTV. Phones act as the song queue, and the TV runs the main player. Saving the empty slots for whatever’s next."
+   "text": "Only one thing in the bag so far: Home KTV. Phones act as the song queue, and the TV runs the main player. Saving the empty slots for whatever’s next.",
+   "phrase": "what I do after work"
   },
   {
    "id": "contact",
-   "g": 1,
    "q": "How do I reach you?",
    "src": "Contact",
    "text": "You can find me here:",
-   "isContact": true
+   "isContact": true,
+   "phrase": "how to reach me"
   }
- ],
- "groups": [
-  "About me",
-  "Writing, life & contact"
  ],
  "quests": [
   {
-   "tag": "MAIN QUEST",
    "name": "Sales Order Automation",
    "what": "Email orders → extract → rule checks → CSV → AX",
    "reward": "70% full auto · 0 bad orders in AX",
    "slug": "sales-order-automation"
   },
   {
-   "tag": "MAIN QUEST",
    "name": "Sales Order Copilot",
    "what": "Read-only in Teams: policies & master data",
    "reward": "Passed UAT · auto-test tool",
    "slug": "sales-order-copilot"
   },
   {
-   "tag": "CO-OP · 3 PLAYERS",
    "name": "Property Legal Assistant",
    "what": "Property law Q&A over 10,000 questions",
    "reward": "Eval set · Unbeaten boss: multi-intent",
    "slug": "property-legal-assistant"
   },
   {
-   "tag": "SIDE QUEST",
    "name": "School Management",
    "what": "Two campuses’ Excel into one source",
    "reward": "Clashing bookings can’t be saved",
    "slug": "school-management"
   }
  ],
- "gear": [
-  "Azure",
-  "Power Automate",
-  "Copilot Studio",
-  "PostgreSQL",
-  "Chroma",
-  "LangSmith",
-  "TypeScript",
-  "AWS"
- ]
+ "bio": "I live in Melbourne. I trust rules, stay sceptical of LLMs, and like systems I can rerun from the middle.",
+ "afterHours": "After hours I build things like Home KTV: phones queue the songs, the TV plays them."
 }

@@ -2,7 +2,6 @@
  "code": "SOC",
  "slug": "sales-order-copilot",
  "name": "Sales Order Copilot",
- "tag": "MAIN QUEST · CLEARED",
  "summary": "A read-only Teams assistant for sales support to check policies, prices, MOQs, and pipeline failure reports. Copilot Studio writes replies; my Azure backend runs search and SQL.",
  "constraints": "Constraints: read-only, no AX access, no time for SQL guardrails. Result: T-1 PostgreSQL, fixed SQL, and backend retrieval.",
  "gear": [

@@ -2,7 +2,6 @@
  "code": "SMS",
  "slug": "school-management",
  "name": "School Management",
- "tag": "SIDE QUEST · CLEARED",
  "summary": "I replaced campus Excel files and WeChat groups for a Melbourne coding school. One system now runs scheduling, lesson credits, and tickets across Box Hill and Glen Waverley.",
  "constraints": "Constraints: payments stayed on POS, clock-in used old PCs, and cheap hosting meant one EC2 box without Redis.",
  "gear": [

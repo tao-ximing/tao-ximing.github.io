@@ -16,6 +16,7 @@ export const TOKENS = [
 ];
 
 export const PRESETS = [
+  { id: "plain", label: "Plain", note: "White · blue links", v: { bg: "#ffffff", panel: "#ffffff", term: "#f5f7fa", ink: "#222222", muted: "#666666", line: "#e3e3e3", accent: "#1a5fb4", signal: "#a8500a", danger: "#b3261e", shadow: "#222222" } },
   { id: "white", label: "Paper Cobalt", note: "White · cobalt + rust", v: { bg: "#ffffff", panel: "#ffffff", term: "#fafaf7", ink: "#141414", muted: "#5f5f5a", line: "#dddcd6", accent: "#1d4ed8", signal: "#c2410c", danger: "#b3261e", shadow: "#141414" } },
   { id: "whitegreen", label: "Paper Ink Green", note: "White · dark green + ochre red", v: { bg: "#ffffff", panel: "#ffffff", term: "#f8faf8", ink: "#111816", muted: "#56605b", line: "#d9dfdc", accent: "#0f6b4f", signal: "#9a3412", danger: "#b3261e", shadow: "#111816" } },
   { id: "whitered", label: "Paper Vermilion", note: "White · vermilion + ultramarine", v: { bg: "#ffffff", panel: "#ffffff", term: "#fbfaf8", ink: "#161412", muted: "#5f5a55", line: "#e0ddd8", accent: "#c8261c", signal: "#27408b", danger: "#8f1d16", shadow: "#161412" } },

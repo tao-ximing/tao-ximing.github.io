@@ -2,7 +2,6 @@
  "code": "SOA",
  "slug": "sales-order-automation",
  "name": "Sales Order Automation",
- "tag": "MAIN QUEST · CLEARED",
  "summary": "Sales support used to copy emailed orders into AX by hand. Now the system extracts, validates, and drops a CSV onto SFTP for AX to pull.",
  "constraints": "Constraints: no server installs, no database access. I hooked in from outside: emails in, CSVs out, core system untouched.",
  "gear": [

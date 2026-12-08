@@ -1,35 +1,23 @@
 import { githubUrl, to } from "../shared/site.js";
 
-/** @param {{ slug: string }} props */
+/** Shown on every page except home, which is its own index. @param {{ slug: string }} props */
 export default function TopBar({ slug }) {
+  if (slug === "") return null;
   const isProject = slug.startsWith("projects/");
   return (
     <header className="topbar">
-      <a className="brand" href={to("")} aria-label="Ximing Tao, home">
-        XIMING.TAO
+      <a className="brand" href={to("")}>
+        Ximing Tao
       </a>
-      <span className="where">~/{slug || "home"}</span>
-      {slug === "" && <span className="level">LV 4 · 4 QUESTS CLEARED</span>}
+      <span className="where">/ {slug}</span>
       <nav aria-label="Main">
-        {isProject ? (
+        {isProject && (
           <>
-            <a href={to("")}>← Home</a>
-            <a href="#flow">/flow</a>
-            <a href="#ask">/ask</a>
+            <a href="#flow">Flow</a>
+            <a href="#ask">Ask</a>
           </>
-        ) : slug === "" ? (
-          <>
-            <a href="#quests">/projects</a>
-            <a href="#ask">/ask</a>
-            <a href="#log">/log</a>
-          </>
-        ) : (
-          <a href={to("")}>← Home</a>
         )}
-        <a href={to("palette")} aria-current={slug === "palette" ? "page" : undefined}>
-          /palette
-        </a>
-        <a href={githubUrl}>github ↗</a>
+        <a href={githubUrl}>GitHub</a>
       </nav>
     </header>
   );

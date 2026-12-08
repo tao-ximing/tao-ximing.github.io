@@ -2,7 +2,6 @@
  "code": "PLA",
  "slug": "property-legal-assistant",
  "name": "Property Legal Assistant",
- "tag": "CO-OP · 3 PLAYERS · CLEARED",
  "summary": "At Virtual Mike AI, two other engineers and I built a WhatsApp bot. It maps ~10,000 Spanish property law questions to pre-approved answers, and sends anything unmatched to a legal adviser.",
  "constraints": "Constraints: no invented legal advice, a Spanish-only KB, and an event-driven architecture my colleagues set. I worked inside it and built the evals.",
  "gear": [

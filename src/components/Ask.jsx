@@ -2,85 +2,69 @@ import { useState } from "react";
 import { email, githubUrl } from "../shared/site.js";
 
 /**
- * Pre-written Q&A. Only the latest question and answer are shown, so the box
- * never grows; asked questions get a ✓ on their button.
- * @param {{
- *   title: string, note: string, code: string, sourcePrefix?: string,
- *   questions: { id: string, q: string, text: string, src: string, g?: number, isContact?: boolean }[],
- *   groups?: string[], footer?: string,
- * }} props
+ * Pre-written Q&A state: only the current question is shown, and asked ones
+ * are remembered so their buttons can be marked.
+ * @param {{ id: string }[]} questions
  */
-export default function Ask({ title, note, code, sourcePrefix = "", questions, groups, footer }) {
+export function useAsk(questions) {
   const [currentId, setCurrentId] = useState(questions[0].id);
   const [asked, setAsked] = useState(() => new Set([questions[0].id]));
-
-  const index = questions.findIndex((q) => q.id === currentId);
-  const current = questions[index];
-  const trace = `${code}-${String(index + 1).padStart(2, "0")} · Source: ${sourcePrefix}${current.src}`;
-
   const ask = (id) => {
     setCurrentId(id);
     setAsked((prev) => new Set(prev).add(id));
   };
+  return { currentId, asked, ask };
+}
 
-  const buttons = (list) => (
-    <div className="ask-buttons">
-      {list.map((q) => {
-        const isAsked = asked.has(q.id);
-        return (
+/**
+ * The current answer, with its source trace.
+ * @param {{ questions: object[], currentId: string, code: string, sourcePrefix?: string, note: string }} props
+ */
+export function Answer({ questions, currentId, code, sourcePrefix = "", note }) {
+  const index = questions.findIndex((q) => q.id === currentId);
+  const current = questions[index];
+  return (
+    <div className="answer" aria-live="polite">
+      <div className="q">{current.q}</div>
+      <div className="a">
+        {current.text}
+        {current.isContact && (
+          <div className="contact">
+            GitHub: <a href={githubUrl}>github.com/tao-ximing</a>
+            <br />
+            Email: <a href={`mailto:${email}`}>{email}</a>
+          </div>
+        )}
+      </div>
+      <div className="trace">
+        {note} · {code}-{String(index + 1).padStart(2, "0")} · Source: {sourcePrefix}
+        {current.src}
+      </div>
+    </div>
+  );
+}
+
+/** Project Q&A: heading, current answer, one button per question. */
+export default function Ask({ title, note, code, sourcePrefix, questions }) {
+  const { currentId, asked, ask } = useAsk(questions);
+  return (
+    <section id="ask" aria-labelledby="ask-title">
+      <h2 id="ask-title" className="section-title">
+        {title}
+      </h2>
+      <Answer questions={questions} currentId={currentId} code={code} sourcePrefix={sourcePrefix} note={note} />
+      <div className="ask-buttons">
+        {questions.map((q) => (
           <button
             key={q.id}
             type="button"
-            className={isAsked ? "asked" : undefined}
+            className={asked.has(q.id) ? "asked" : undefined}
             aria-pressed={q.id === currentId}
             onClick={() => ask(q.id)}
           >
-            {isAsked ? `✓ ${q.q}` : q.q}
+            {asked.has(q.id) && q.id !== currentId ? `✓ ${q.q}` : q.q}
           </button>
-        );
-      })}
-    </div>
-  );
-
-  return (
-    <section id="ask" className="ask" aria-labelledby="ask-title">
-      <div className="ask-head">
-        <h2 id="ask-title">{title}</h2>
-        <span>{note}</span>
-      </div>
-      <div className="ask-turn" aria-live="polite">
-        <div className="ask-q">
-          <span className="who">guest@site</span>
-          <span className="muted">:~$ </span>
-          <span className="q">{current.q}</span>
-        </div>
-        <div className="ask-a">
-          <span className="nametag">XIMING</span>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div className="bubble">
-              <div>{current.text}</div>
-              {current.isContact && (
-                <div className="contact">
-                  github → <a href={githubUrl}>github.com/tao-ximing</a>
-                  <br />
-                  mail&nbsp;&nbsp; → <a href={`mailto:${email}`}>{email}</a>
-                </div>
-              )}
-            </div>
-            <div className="trace">{trace}</div>
-          </div>
-        </div>
-      </div>
-      <div className="ask-options">
-        {groups
-          ? groups.map((g, gi) => (
-              <div key={g}>
-                <div className="ask-group-title">{g}</div>
-                {buttons(questions.filter((q) => q.g === gi))}
-              </div>
-            ))
-          : buttons(questions)}
-        {footer && <div className="ask-footer">{footer}</div>}
+        ))}
       </div>
     </section>
   );
