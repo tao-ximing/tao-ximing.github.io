@@ -49,7 +49,6 @@ export default function Project({ slug }) {
 
       <Ask
         title="Ask about this project"
-        note="Pre-written from the project docs"
         code={d.code}
         sourcePrefix="project doc / "
         questions={d.qa}

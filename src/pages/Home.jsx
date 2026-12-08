@@ -5,23 +5,22 @@ import { email, githubUrl, to } from "../shared/site.js";
 const { questions } = home;
 
 export default function Home() {
-  const { currentId, asked, ask } = useAsk(questions);
+  const { currentId, ask } = useAsk();
 
   return (
     <div className="intro">
       <h1 tabIndex={-1}>Ximing Tao</h1>
-      <p>
-        {home.tagline} {home.bio}
-      </p>
+      <h2>{home.about.title}</h2>
+      <p>{home.about.text}</p>
 
       {/* The questions are part of the sentence; the answer shows underneath. */}
       <p id="ask">
-        You can ask me{" "}
+        You can also ask me{" "}
         {questions.map((q, i) => (
           <span key={q.id}>
             <button
               type="button"
-              className={`ask-inline${asked.has(q.id) ? " asked" : ""}`}
+              className="ask-inline"
               aria-pressed={q.id === currentId}
               onClick={() => ask(q.id)}
             >
@@ -31,7 +30,7 @@ export default function Home() {
           </span>
         ))}
       </p>
-      <Answer questions={questions} currentId={currentId} code="Q" note={home.askNote} />
+      {currentId && <Answer questions={questions} currentId={currentId} code="Q" />}
 
       <nav className="sections" aria-label="Sections">
         {home.sections.map((s) => (

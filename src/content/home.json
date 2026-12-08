@@ -1,27 +1,12 @@
 {
  "tagline": "I build AI workflows and business systems that turn messy processes into things you can trace and rerun.",
- "askNote": "Pre-written, not generated",
  "questions": [
-  {
-   "id": "whoami",
-   "q": "Who are you?",
-   "src": "Intro",
-   "text": "I build AI workflows and business systems. I trust rules, stay sceptical of LLMs, and like things I can rerun from the middle. This site holds my projects, technical reports, notes, and things I tinker with after work.",
-   "phrase": "who I am"
-  },
   {
    "id": "rule",
    "q": "What principles do you work by?",
    "src": "Across all four projects",
    "text": "Use rules wherever rules work. Save LLMs for the genuinely ambiguous bits. Never look up numbers via search; pull them from master data. Let the database block conflicts instead of relying on people to catch them. If the system isn’t sure, it doesn’t touch it. Worst case, it goes back to a human.",
    "phrase": "the rules I work by"
-  },
-  {
-   "id": "nollm",
-   "q": "Why isn’t this site hooked up to an AI?",
-   "src": "Site design",
-   "text": "Because the answers I have are already fixed. Plugging in a model costs money, needs abuse protection, and might put words in my mouth. So these are pre-written answers served straight up. If your question isn’t here, email me.",
-   "phrase": "why this site has no AI"
   },
   {
    "id": "fail",
@@ -46,7 +31,6 @@
    "phrase": "how to reach me"
   }
  ],
- "bio": "I live in Melbourne. I trust rules, stay sceptical of LLMs, and like systems I can rerun from the middle.",
  "work": [
   {
    "name": "Sales Order Automation",
@@ -96,5 +80,9 @@
    "title": "Side",
    "note": "Things I make for myself."
   }
- ]
+ ],
+ "about": {
+  "title": "Who am I",
+  "text": "I build AI workflows and business systems. I trust rules, stay sceptical of LLMs, and like things I can rerun from the middle. This site holds my projects, technical reports, notes, and things I tinker with after work."
+ }
 }

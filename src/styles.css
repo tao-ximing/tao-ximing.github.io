@@ -169,8 +169,8 @@ h1:focus {
 }
 
 .intro h2 {
-  margin: 48px 0 0;
-  font-size: 20px;
+  margin: 40px 0 0;
+  font-size: 22px;
   font-weight: 600;
 }
 
@@ -204,11 +204,6 @@ h1:focus {
   color: var(--accent);
   text-decoration: underline dotted var(--accent);
   text-underline-offset: 4px;
-}
-
-.ask-inline.asked {
-  color: var(--muted);
-  text-decoration-color: var(--line);
 }
 
 .ask-inline[aria-pressed="true"] {
@@ -274,10 +269,6 @@ h1:focus {
   padding: 6px 14px;
   min-height: 40px;
   text-align: left;
-}
-
-.ask-buttons button.asked {
-  color: var(--muted);
 }
 
 .ask-buttons button[aria-pressed="true"] {
@@ -969,7 +960,7 @@ h1:focus {
 .sections {
   display: flex;
   flex-direction: column;
-  margin: 56px 0 40px;
+  margin: 48px 0 40px;
   border-top: 1px solid var(--line);
 }
 
@@ -977,9 +968,9 @@ h1:focus {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding: 18px 0;
+  padding: 14px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 30px;
+  font-size: 22px;
   font-weight: 600;
   color: var(--ink);
 }
