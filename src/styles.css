@@ -27,6 +27,8 @@ html {
   background: var(--bg);
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
+  /* Short and long pages keep the same centre line. */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -78,14 +80,10 @@ h1:focus {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px 16px;
-  max-width: 680px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 20px 24px 0;
   font-size: 15px;
-}
-
-.topbar.wide {
-  max-width: 960px;
 }
 
 .topbar.full {
@@ -163,11 +161,17 @@ h1:focus {
 
 /* ---------- home ---------- */
 
+/* One column width for every page, so edges never jump between pages. */
 .intro {
-  max-width: 680px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 80px 24px 96px;
+  padding: 48px 24px 96px;
   font-size: 18px;
+}
+
+.intro p,
+.intro .answer {
+  max-width: 640px;
 }
 
 .intro h1 {
@@ -230,7 +234,7 @@ h1:focus {
 }
 
 .answer .q {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
 }
 
@@ -240,7 +244,7 @@ h1:focus {
 
 .answer .trace {
   margin-top: 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
 }
 
@@ -291,7 +295,7 @@ h1:focus {
 
 .project-head,
 .project #ask {
-  max-width: 632px;
+  max-width: 640px;
 }
 
 .project-head h1 {
@@ -959,6 +963,9 @@ h1:focus {
   list-style: none;
   padding: 0;
   margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+  gap: 16px 56px;
 }
 
 .entries li {
@@ -968,10 +975,55 @@ h1:focus {
 
 .entries a,
 .entries b {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
 }
 
-.intro.under-bar {
-  padding-top: 48px;
+.entry-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 20px;
+  margin: 14px 0 0;
 }
+
+.entry-stats dt {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.entry-stats dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+/* Home: intro on the left, the section headings on the right (desktop only). */
+@media (min-width: 860px) {
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 640px) 1fr;
+    grid-template-areas: "main nav" "foot nav";
+    column-gap: 96px;
+    align-items: start;
+  }
+
+  .home-main {
+    grid-area: main;
+  }
+
+  .home .sections {
+    grid-area: nav;
+    margin: 0;
+    /* Line up the first heading with "Who am I". */
+    padding-top: 4px;
+  }
+
+  .home-foot {
+    grid-area: foot;
+    margin-top: 48px !important;
+  }
+}
+
+

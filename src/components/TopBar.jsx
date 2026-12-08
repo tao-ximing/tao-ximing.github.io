@@ -1,11 +1,10 @@
 import { githubUrl, to } from "../shared/site.js";
 
-/** Shown on every page except home, which is its own index. @param {{ slug: string }} props */
+/** Shown on every page. @param {{ slug: string }} props */
 export default function TopBar({ slug }) {
-  if (slug === "") return null;
   const isProject = slug.startsWith("projects/");
   // Match the width of the page below so the bar's edges line up with the content.
-  const width = isProject ? " wide" : slug === "palette" ? " full" : "";
+  const width = slug === "palette" ? " full" : "";
   return (
     <header className={`topbar${width}`}>
       <a className="brand" href={to("")}>
@@ -15,9 +14,9 @@ export default function TopBar({ slug }) {
         <span className="where">
           / <a href={to("work")}>work</a> / {slug.slice("projects/".length)}
         </span>
-      ) : (
+      ) : slug ? (
         <span className="where">/ {slug}</span>
-      )}
+      ) : null}
       <nav aria-label="Main">
         {isProject && (
           <>
