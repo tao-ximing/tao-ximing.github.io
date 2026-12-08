@@ -78,10 +78,26 @@ h1:focus {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px 16px;
-  max-width: 1180px;
+  max-width: 680px;
   margin: 0 auto;
-  padding: 20px 20px 0;
+  padding: 20px 24px 0;
   font-size: 15px;
+}
+
+.topbar.wide {
+  max-width: 960px;
+}
+
+.topbar.full {
+  max-width: 1240px;
+}
+
+.topbar a {
+  text-decoration: none;
+}
+
+.topbar a:hover {
+  text-decoration: underline;
 }
 
 .topbar .brand {
@@ -273,8 +289,9 @@ h1:focus {
   font-size: 18px;
 }
 
-.project-head {
-  max-width: 680px;
+.project-head,
+.project #ask {
+  max-width: 632px;
 }
 
 .project-head h1 {
@@ -768,7 +785,7 @@ h1:focus {
 .palette-page {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 28px 20px 64px;
+  padding: 28px 24px 64px;
   font-family: var(--sans);
 }
 
@@ -915,7 +932,8 @@ h1:focus {
 
 .sections a {
   display: flex;
-  justify-content: space-between;
+  align-self: flex-start;
+  gap: 10px;
   align-items: baseline;
   padding: 10px 0;
   font-size: 22px;
@@ -926,6 +944,10 @@ h1:focus {
 .sections a span {
   color: var(--muted);
   transition: transform 0.15s;
+}
+
+.sections a:hover {
+  color: var(--accent);
 }
 
 .sections a:hover span {
@@ -948,4 +970,8 @@ h1:focus {
 .entries b {
   font-size: 20px;
   font-weight: 600;
+}
+
+.intro.under-bar {
+  padding-top: 48px;
 }

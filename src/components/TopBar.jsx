@@ -4,8 +4,10 @@ import { githubUrl, to } from "../shared/site.js";
 export default function TopBar({ slug }) {
   if (slug === "") return null;
   const isProject = slug.startsWith("projects/");
+  // Match the width of the page below so the bar's edges line up with the content.
+  const width = isProject ? " wide" : slug === "palette" ? " full" : "";
   return (
-    <header className="topbar">
+    <header className={`topbar${width}`}>
       <a className="brand" href={to("")}>
         Ximing Tao
       </a>

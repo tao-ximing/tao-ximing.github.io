@@ -6,7 +6,7 @@ export default function Section({ slug }) {
   const section = home.sections.find((s) => s.slug === slug);
   const items = home[slug];
   return (
-    <div className="intro">
+    <div className="intro under-bar">
       <h1 tabIndex={-1}>{section.title}</h1>
       <p className="muted">{section.note}</p>
       {items.length === 0 ? (
