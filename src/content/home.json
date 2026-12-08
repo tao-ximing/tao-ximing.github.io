@@ -9,13 +9,6 @@
    "phrase": "the rules I work by"
   },
   {
-   "id": "fail",
-   "q": "Ever messed one up?",
-   "src": "Property Legal Assistant / Looking back",
-   "text": "Yes. The Property Legal Assistant assumed every message had only one intent. I felt that was wrong at the time, couldn’t find a clean fix, and we needed to ship. If I rebuilt it, I’d split intents first.",
-   "phrase": "a project I'd redo"
-  },
-  {
    "id": "bag",
    "q": "What do you do after work?",
    "src": "Side projects",

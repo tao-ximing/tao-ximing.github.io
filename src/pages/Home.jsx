@@ -5,7 +5,7 @@ import { email, githubUrl, to } from "../shared/site.js";
 const { questions } = home;
 
 export default function Home() {
-  const { currentId, ask } = useAsk();
+  const { currentId, ask } = useAsk(questions[0].id);
 
   return (
     <div className="intro">
@@ -30,7 +30,7 @@ export default function Home() {
           </span>
         ))}
       </p>
-      {currentId && <Answer questions={questions} currentId={currentId} code="Q" />}
+      <Answer questions={questions} currentId={currentId} code="Q" />
 
       <nav className="sections" aria-label="Sections">
         {home.sections.map((s) => (
