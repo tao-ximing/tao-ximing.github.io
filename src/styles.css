@@ -991,8 +991,7 @@ h1:focus {
 
 .entries li {
   margin: 0;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
+  padding: 12px 0;
 }
 
 .entries a,
