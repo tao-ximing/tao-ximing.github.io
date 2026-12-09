@@ -1064,3 +1064,57 @@ h1:focus {
 }
 
 
+
+/* ---------- exp (résumé) ---------- */
+
+.cv section {
+  margin-top: 56px;
+}
+
+.cv-row {
+  margin-top: 20px;
+}
+
+.cv-side {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.cv-side a {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cv-title {
+  font-weight: 600;
+}
+
+.cv-title span {
+  font-weight: 400;
+}
+
+.cv-place {
+  font-size: 15px;
+}
+
+.cv-project {
+  margin-top: 10px;
+}
+
+.cv-project a {
+  font-weight: 600;
+}
+
+/* Desktop: dates or labels in a narrow left column, details on the right. */
+@media (min-width: 860px) {
+  .cv-row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 640px);
+    column-gap: 40px;
+    align-items: baseline;
+  }
+
+  .cv-side {
+    line-height: 1.65;
+  }
+}

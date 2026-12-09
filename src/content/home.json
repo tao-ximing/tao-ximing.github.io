@@ -78,6 +78,11 @@
    "slug": "side",
    "title": "Side",
    "note": "Things I make for myself."
+  },
+  {
+   "slug": "exp",
+   "title": "Exp",
+   "note": "Experience, side projects, education and skills."
   }
  ],
  "about": {

@@ -1,5 +1,6 @@
 export const email = "directortao@gmail.com";
 export const githubUrl = "https://github.com/tao-ximing";
+export const linkedinUrl = "https://www.linkedin.com/in/ximing-tao-176992208/";
 export const assetBase = import.meta.env.BASE_URL;
 
 /**

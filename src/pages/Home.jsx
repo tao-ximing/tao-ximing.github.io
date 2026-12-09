@@ -1,6 +1,6 @@
 import { Answer, useAsk } from "../components/Ask.jsx";
 import home from "../content/home.json";
-import { email, githubUrl, to } from "../shared/site.js";
+import { email, githubUrl, linkedinUrl, to } from "../shared/site.js";
 
 const { questions } = home;
 
@@ -47,7 +47,7 @@ export default function Home() {
       </nav>
 
       <p className="muted home-foot">
-        <a href={githubUrl}>GitHub</a> · <a href={`mailto:${email}`}>Email</a> ·{" "}
+        <a href={githubUrl}>GitHub</a> · <a href={linkedinUrl}>LinkedIn</a> · <a href={`mailto:${email}`}>Email</a> ·{" "}
         <a href={to("palette")}>Colours</a>
       </p>
     </div>

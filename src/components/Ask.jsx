@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { email, githubUrl } from "../shared/site.js";
+import { email, githubUrl, linkedinUrl } from "../shared/site.js";
 
 /** The question currently shown; only one answer is visible at a time. */
 export function useAsk(initialId = null) {
@@ -29,6 +29,8 @@ export function Answer({ questions, currentId, code, sourcePrefix = "" }) {
         {current.isContact && (
           <div className="contact">
             GitHub: <a href={githubUrl}>github.com/tao-ximing</a>
+            <br />
+            LinkedIn: <a href={linkedinUrl}>linkedin.com/in/ximing-tao</a>
             <br />
             Email: <a href={`mailto:${email}`}>{email}</a>
           </div>
