@@ -5,14 +5,20 @@
    "id": "rule",
    "q": "What principles do you work by?",
    "src": "Across all four projects",
-   "text": "Use rules wherever rules work. Save LLMs for the genuinely ambiguous bits. Never look up numbers via search; pull them from master data. Let the database block conflicts instead of relying on people to catch them. If the system isn’t sure, it doesn’t touch it. Worst case, it goes back to a human.",
-   "phrase": "the rules I work by"
+   "text": "",
+   "phrase": "the rules I work by",
+   "list": [
+    "Keep it simple, stupid.",
+    "Evals matter.",
+    "Communication is always the key to understanding requirements.",
+    "Never fully trust AI. Right now, it inevitably hallucinates, so I replace it with deterministic rules wherever I can."
+   ]
   },
   {
    "id": "bag",
    "q": "What do you do after work?",
-   "src": "Side projects",
-   "text": "Only one so far: Home KTV. Phones act as the song queue, and the TV runs the main player.",
+   "src": "After work",
+   "text": "I keep up with AI papers and news without getting anxious, build fun things, play video games, and go to the gym.",
    "phrase": "what I do after work"
   },
   {
@@ -76,6 +82,6 @@
  ],
  "about": {
   "title": "Who am I",
-  "text": "I build AI workflows and business systems. I trust rules, stay sceptical of LLMs, and like things I can rerun from the middle. This site holds my projects, technical reports, notes, and things I tinker with after work."
+  "text": "Hi, I'm Ximing, also known as ttm. I'm an experienced AI engineer mainly focused on helping traditional enterprises transform. Here I share my work, my side projects, and some thoughts. If any of it helps you, I'd be glad."
  }
 }

@@ -249,6 +249,20 @@ h1:focus {
   margin-top: 4px;
 }
 
+.answer .answer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.answer .answer-list li {
+  margin: 0;
+}
+
+.answer .answer-list li + li {
+  margin-top: 4px;
+}
+
 .answer .trace {
   margin-top: 6px;
   font-size: 15px;

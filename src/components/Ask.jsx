@@ -19,6 +19,13 @@ export function Answer({ questions, currentId, code, sourcePrefix = "" }) {
       <div className="q">{current.q}</div>
       <div className="a">
         {current.text}
+        {current.list && (
+          <ul className="answer-list">
+            {current.list.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        )}
         {current.isContact && (
           <div className="contact">
             GitHub: <a href={githubUrl}>github.com/tao-ximing</a>
