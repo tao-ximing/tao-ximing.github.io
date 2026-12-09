@@ -16,13 +16,15 @@ export default function Section({ slug }) {
         <ul className="entries">
           {items.map((item) => (
             <li key={item.name}>
-              {item.slug ? (
-                <a href={to(`projects/${item.slug}`)}>{item.name}</a>
-              ) : (
-                <b>{item.name}</b>
-              )}
-              <div>{item.what}</div>
-              {item.reward && <div className="muted">{item.reward}</div>}
+              <div>
+                {item.slug ? (
+                  <a href={to(`projects/${item.slug}`)}>{item.name}</a>
+                ) : (
+                  <b>{item.name}</b>
+                )}
+                <div>{item.what}</div>
+                {item.reward && <div className="muted">{item.reward}</div>}
+              </div>
               {item.slug && (
                 <dl className="entry-stats">
                   {PROJECTS[item.slug].stats.slice(0, 3).map((s) => (

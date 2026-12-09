@@ -178,6 +178,8 @@ h1:focus {
   margin: 0;
   font-size: 30px;
   font-weight: 600;
+  /* Same as the project page title, so page titles sit on one line across pages. */
+  line-height: 1.25;
 }
 
 .intro h2 {
@@ -231,6 +233,11 @@ h1:focus {
   padding: 14px 18px;
   background: var(--term);
   border-left: 3px solid var(--accent);
+}
+
+/* Every section heading sits the same distance above its content. */
+.section-title + .answer {
+  margin-top: 16px;
 }
 
 .answer .q {
@@ -321,7 +328,7 @@ h1:focus {
 }
 
 .stats dt {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -348,7 +355,7 @@ h1:focus {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 36px;
-  margin-top: 14px;
+  margin-top: 16px;
   align-items: start;
 }
 
@@ -580,7 +587,7 @@ h1:focus {
 }
 
 .flow-body {
-  padding: 16px 0 0;
+  padding: 9px 0 0;
   display: flex;
   gap: 16px;
   align-items: flex-start;
@@ -606,7 +613,10 @@ h1:focus {
 .inbox-title {
   grid-column: 1 / -1;
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--muted);
   height: 24px;
   display: flex;
@@ -963,9 +973,9 @@ h1:focus {
   list-style: none;
   padding: 0;
   margin-top: 28px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
-  gap: 16px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .entries li {
@@ -999,6 +1009,20 @@ h1:focus {
   color: var(--muted);
 }
 
+/* Desktop: one project per row, text on the left, numbers on the right. */
+@media (min-width: 860px) {
+  .entries li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  .entry-stats {
+    margin: 6px 0 0;
+  }
+}
+
 /* Home: intro on the left, the section headings on the right (desktop only). */
 @media (min-width: 860px) {
   .home {
@@ -1015,9 +1039,8 @@ h1:focus {
 
   .home .sections {
     grid-area: nav;
-    margin: 0;
     /* Line up the first heading with "Who am I". */
-    padding-top: 4px;
+    margin: -7px 0 0;
   }
 
   .home-foot {
