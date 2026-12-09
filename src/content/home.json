@@ -59,6 +59,46 @@
  "notes": [],
  "side": [
   {
+   "name": "auto job",
+   "what": "A personal job tracker: scrapes SEEK and LinkedIn, scores each posting against my résumé with an LLM, and serves a phone-friendly app for reviewing them.",
+   "url": "https://github.com/tao-ximing/auto-job"
+  },
+  {
+   "name": "Sprout Life",
+   "what": "A local, single-user life log for the phone: calendar, diary, diet, fitness and to-dos.",
+   "url": "https://github.com/tao-ximing/local-life-app"
+  },
+  {
+   "name": "Live Interpreter",
+   "what": "Real-time English-to-Chinese interpreter for system audio. Fully local, no cloud APIs.",
+   "url": "https://github.com/tao-ximing/live-interpreter"
+  },
+  {
+   "name": "Hisense TV root",
+   "what": "Rooted an old Hisense TV over Wi-Fi and remapped the remote's MEDIA key to jump straight to Home.",
+   "url": "https://github.com/tao-ximing/hisense-tv-root-notes"
+  },
+  {
+   "name": "MyHOT",
+   "what": "Personal AI-news site built on AIHOT: embedding models replace part of the LLM work, and picks follow one reader's likes instead of heat.",
+   "url": "https://github.com/tao-ximing/myhot"
+  },
+  {
+   "name": "Codex/CC Web Terminal",
+   "what": "Browser-based multi-session terminal for Claude Code and Codex CLI, streamed to my phone over LAN or Tailscale.",
+   "url": "https://github.com/tao-ximing/codex-cc-web-terminal"
+  },
+  {
+   "name": "Mahjong Master",
+   "what": "Real-time Mahjong vision assistant: screen capture, tile detection and an on-screen overlay. Model training still to come.",
+   "url": "https://github.com/tao-ximing/mahjong_master"
+  },
+  {
+   "name": "Today's menu",
+   "what": "Recipes from a lazy cook who cooks for their partner.",
+   "url": "https://github.com/tao-ximing/Today-s-MENU-for-TTM-Family"
+  },
+  {
    "name": "Home KTV",
    "what": "Phones act as the song queue, and the TV runs the main player."
   }

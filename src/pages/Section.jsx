@@ -15,10 +15,12 @@ export default function Section({ slug }) {
       ) : (
         <ul className="entries">
           {items.map((item) => (
-            <li key={item.name}>
+            <li key={item.name} className={item.slug ? "has-stats" : undefined}>
               <div>
                 {item.slug ? (
                   <a href={to(`projects/${item.slug}`)}>{item.name}</a>
+                ) : item.url ? (
+                  <a href={item.url}>{item.name} ↗</a>
                 ) : (
                   <b>{item.name}</b>
                 )}

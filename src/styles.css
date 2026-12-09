@@ -1024,8 +1024,13 @@ h1:focus {
 }
 
 /* Desktop: one project per row, text on the left, numbers on the right. */
+.entries li {
+  max-width: 640px;
+}
+
 @media (min-width: 860px) {
-  .entries li {
+  .entries li.has-stats {
+    max-width: none;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 420px;
     column-gap: 48px;
