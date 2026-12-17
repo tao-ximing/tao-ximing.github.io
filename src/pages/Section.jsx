@@ -19,6 +19,8 @@ export default function Section({ slug }) {
               <div>
                 {item.slug ? (
                   <a href={to(`projects/${item.slug}`)}>{item.name}</a>
+                ) : item.note ? (
+                  <a href={to(`notes/${item.note}`)}>{item.name}</a>
                 ) : item.url ? (
                   <a href={item.url}>{item.name} ↗</a>
                 ) : (

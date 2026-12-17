@@ -14,6 +14,10 @@ export default function TopBar({ slug }) {
         <span className="where">
           / <a href={to("work")}>work</a> / {slug.slice("projects/".length)}
         </span>
+      ) : slug.startsWith("notes/") ? (
+        <span className="where">
+          / <a href={to("notes")}>notes</a> / {slug.slice("notes/".length)}
+        </span>
       ) : slug ? (
         <span className="where">/ {slug}</span>
       ) : null}

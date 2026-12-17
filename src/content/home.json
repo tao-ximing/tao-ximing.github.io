@@ -56,7 +56,13 @@
    "slug": "school-management"
   }
  ],
- "notes": [],
+ "notes": [
+  {
+   "name": "AI Removed the Friction of Learning, Not the Problem of Motivation",
+   "what": "What two years of studies say about AI and learning: it removes effort, but not the need to want to learn.",
+   "note": "ai-motivation"
+  }
+ ],
  "side": [
   {
    "name": "auto job",

@@ -13,6 +13,7 @@ const SITE = "https://tao-ximing.github.io/";
 
 const readJson = (file) => JSON.parse(readFileSync(path.join(root, "src", "content", file), "utf8"));
 const home = readJson("home.json");
+const NOTE_SLUGS = ["ai-motivation"];
 const PROJECT_SLUGS = ["sales-order-automation", "sales-order-copilot", "property-legal-assistant", "school-management"];
 
 const ROUTES = [
@@ -25,6 +26,10 @@ const ROUTES = [
   ...PROJECT_SLUGS.map((slug) => {
     const project = readJson(`projects/${slug}.json`);
     return { slug: `projects/${slug}`, title: `${project.name} · Ximing Tao`, description: project.summary };
+  }),
+  ...NOTE_SLUGS.map((slug) => {
+    const note = readJson(`notes/${slug}.json`);
+    return { slug: `notes/${slug}`, title: `${note.title} · Ximing Tao`, description: note.summary };
   }),
   {
     slug: "palette",

@@ -10,6 +10,7 @@ import { assetBase } from "./shared/site.js";
 const HOME = { file: "src/pages/Home.jsx", load: () => import("./pages/Home.jsx") };
 const PROJECT = { file: "src/pages/Project.jsx", load: () => import("./pages/Project.jsx") };
 const SECTION = { file: "src/pages/Section.jsx", load: () => import("./pages/Section.jsx") };
+const NOTE = { file: "src/pages/Note.jsx", load: () => import("./pages/Note.jsx") };
 
 /** @type {Record<string, PageModule>} */
 const PAGES = {
@@ -22,6 +23,7 @@ const PAGES = {
   "projects/sales-order-copilot": PROJECT,
   "projects/property-legal-assistant": PROJECT,
   "projects/school-management": PROJECT,
+  "notes/ai-motivation": NOTE,
   palette: { file: "src/pages/Palette.jsx", load: () => import("./pages/Palette.jsx") },
 };
 
@@ -41,6 +43,7 @@ export const ROUTE_TITLES = {
   "projects/sales-order-copilot": "Sales Order Copilot · Ximing Tao",
   "projects/property-legal-assistant": "Property Legal Assistant · Ximing Tao",
   "projects/school-management": "School Management · Ximing Tao",
+  "notes/ai-motivation": "AI Removed the Friction of Learning, Not the Problem of Motivation · Ximing Tao",
   palette: "Palette console · Ximing Tao",
 };
 

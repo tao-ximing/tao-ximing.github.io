@@ -1,0 +1,93 @@
+{
+ "slug": "ai-motivation",
+ "title": "AI Removed the Friction of Learning, Not the Problem of Motivation",
+ "summary": "What two years of studies say about AI and learning: it removes effort, but not the need to want to learn.",
+ "body": [
+  "When GPT first took off in 2023, I jumped in immediately. For me, it felt like learning without friction. No more digging through noisy search results or mediocre YouTube tutorials just to find one clear explanation. I could ask anything, follow any rabbit hole, and learn entirely on my own terms.",
+  "It took me a while to realize I was only seeing half the picture. That kind of magic has a quiet prerequisite: you have to already want to learn. Without that drive, the path of least resistance is never curiosity. It is simply getting AI to hand you the answer.",
+  "Looking at the research from the past two years, the reality is even starker than my intuition suggested. When Anthropic analyzed one million college student conversations, roughly 47% were direct requests for answers or finished work, with minimal student engagement. Lehmann and colleagues found the same pattern. Their controlled experiments showed no overall effect on learning, but how students used AI mattered: students preferred letting AI complete exercises rather than explain them, and simply allowing copy and paste noticeably drove up answer seeking. Students covered more ground, but understood each topic more shallowly, and those with weaker foundations fell further behind.",
+  "The clearest warning came from a randomized trial of nearly 1,000 high school students in Turkey (Bastani et al., PNAS 2025). During practice, students using standard GPT-4 scored 48% higher than the control group. When AI was taken away for the actual exam, however, they scored 17% lower than peers who had never touched it. Worse, they still believed they had learned just as much. Long-term memory takes a similar hit. In a 2025 randomized trial of 120 undergraduates by Barcaui, a surprise test 45 days later saw the ChatGPT group score 57.5%, compared to 68.5% for the traditional study group. And while we do not have strict causal proof that only motivated learners benefit, the correlation is hard to ignore. A 2026 survey of 353 Chinese university students in the Journal of Intelligence found learning motivation to be the strongest predictor of critical thinking gains, and a Microsoft and CMU study (CHI 2025) of 319 knowledge workers found that the more people trusted AI, the less critical thinking they reported doing. Current AI is great at removing effort, but it has not solved how to make someone care enough to wrestle with a problem.",
+  "The natural response is to blame the open chat box. If we add guardrails and build a Socratic tutor that only gives hints, shouldn't that fix it? So far, the evidence says not on its own. In that same Turkish study, a restricted GPT Tutor that only gave hints managed to erase the 17% exam drop, but it never beat the non-AI control group. Guardrails can prevent harm, but preventing harm is not the same as driving real progress.",
+  "Khanmigo makes the point even sharper. A two-year NBER study across 18 schools in Tennessee (Oreopoulos & Low 2026) tracked students using Khanmigo, a carefully designed Socratic tutor that refuses to hand out answers. The result was an annual gain of 0.06 to 0.08 standard deviations, roughly what Khan Academy practice without AI has produced in other studies; the authors note that nothing in the results requires the AI tutor to explain it. One likely reason: students rarely talked to it. Nearly every student tried Khanmigo at least once, but the median student messaged it in only 17% of the practice sessions where they had just made a mistake, exactly the moments a tutor is for. You can design the smartest tutor in the world, and it still does nothing if students choose not to talk to it. Even the studies that do show strong gains, like Harvard's physics experiment (Kestin 2025, effect size 0.63) or the World Bank's six-week Copilot program in Nigeria (De Simone 2025, +0.31 SD overall), all relied on fixed tasks, pre-written solution paths, structured time, and teachers in the room. None of them prove that dropping an AI chat window in front of a student automatically produces learning.",
+  "Faced with this, some school systems are trying to hit pause. In September 2026, New York City public schools announced a one-year ban on student-facing generative AI for grades 2K through 8, covering roughly 600,000 students, and France barred primary schoolers from using it directly in 2025. Schools can enforce bans inside the classroom, but they cannot police what happens at home. A RAND survey showed the share of US students using AI for homework jumped from 48% in May 2025 to 62% by December, and Stanford's 2026 AI Index found that four out of five US high school and college students use AI for schoolwork even though only half of schools have policies for it.",
+  "That leaves a much harder question: if AI keeps getting better, what do students actually need to master anymore?",
+  "As a software engineer, I often compare this to writing Python. Most of us build production systems by importing mature libraries. You do not write every underlying algorithm from scratch, and you rarely read every line of a package's source code. As tools get better encapsulated, human work naturally moves up layers of abstraction. The OECD used a similar analogy in 2025, pointing to how the National Council of Teachers of Mathematics adjusted its standards in 1980 once calculators became common, trading tedious multi-digit hand calculations for estimation, data interpretation, and modeling.",
+  "Right now, my answer is that students still need foundational knowledge. Today's models hallucinate, and you need a real mental model to catch confident mistakes. As the OECD's 2026 Digital Education Outlook put it, you can judge AI output because you are already an expert, and students are not experts yet. There are even early signs that experts themselves can dull their skills when they lean too heavily on AI: a 2025 Polish observational study in Lancet Gastroenterology saw doctors' unassisted colonoscopy detection rates drop from 28.4% to 22.4% after relying on AI assistance, though a 2026 prospective study in Endoscopy did not replicate that decline, so it remains a warning sign rather than a settled fact.",
+  "Still, what happens ten or twenty years from now if new architectures largely solve reliability and AI outputs are almost always right? Nobody has a clean answer. Countries are mostly hedging their bets, with China and the UAE introducing mandatory AI education in the 2025 to 2026 school year and PISA 2029 adding a Media and AI Literacy assessment.",
+  "The most honest conclusion right now is that we simply do not know. We do not know how to design AI so it reliably sparks curiosity instead of bypassing effort. We do not know which skills will fade into the background and which ones must stay non-negotiable. And we certainly cannot tell from intuition alone whether an AI feature is helping students or quietly weakening their thinking six months later. The only way to find out is to test ideas in real classrooms, run honest comparisons, and watch what happens over time. Everything is still open, and for me, that uncertainty is exactly what makes this space so exciting."
+ ],
+ "references": [
+  {
+   "text": "Anthropic (2025). Anthropic Education Report: How university students use Claude (analysis of 1 million student conversations).",
+   "url": "https://www.anthropic.com/news/anthropic-education-report-how-university-students-use-claude"
+  },
+  {
+   "text": "Lehmann, M., Cornelius, P. B., & Sting, F. J. (2024). AI meets the classroom: When do large language models harm learning? arXiv:2409.09047.",
+   "url": "https://arxiv.org/abs/2409.09047"
+  },
+  {
+   "text": "Bastani, H., et al. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. PNAS. Randomized trial of GPT-4 and GPT Tutor in a Turkish high school.",
+   "url": "https://doi.org/10.1073/pnas.2422633122"
+  },
+  {
+   "text": "Barcaui, A. (2025). ChatGPT as a cognitive crutch: Evidence from a randomized controlled trial on knowledge retention. 120 undergraduates, 45-day delayed test.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S2590291125010186"
+  },
+  {
+   "text": "Journal of Intelligence (MDPI, 2026). When thinking is outsourced: Cognitive offloading and the heterogeneity of critical thinking among Chinese university students using generative AI. Survey of 353 students.",
+   "url": "https://www.mdpi.com/2079-3200/14/7/116"
+  },
+  {
+   "text": "Lee, H.-P., et al. (2025). The impact of generative AI on critical thinking: Self-reported reductions in cognitive effort and confidence effects from a survey of knowledge workers. Microsoft Research & Carnegie Mellon University, CHI 2025.",
+   "url": "https://doi.org/10.1145/3706598.3713778"
+  },
+  {
+   "text": "Oreopoulos, P., & Low, N. (2026). One click away: AI tutoring with Khanmigo in a two-year school experiment. NBER Working Paper No. 35620.",
+   "url": "https://www.nber.org/papers/w35620"
+  },
+  {
+   "text": "Kestin, G., et al. (2025). AI tutoring outperforms in-class active learning: An RCT in Harvard introductory physics. Scientific Reports.",
+   "url": "https://doi.org/10.1038/s41598-025-97652-6"
+  },
+  {
+   "text": "De Simone, M., et al. (2025). Six-week after-school Copilot program in Nigeria. World Bank Policy Research Working Paper 11125.",
+   "url": "https://documents1.worldbank.org/curated/en/099548105192529324/pdf/IDU-56673776-ef6d-4ee3-bdf6-68f8e380c3ee.pdf"
+  },
+  {
+   "text": "NYC Office of the Mayor (September 2026). One-year moratorium on student-facing generative AI for grades 2K through 8.",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-and-chancellor-samuels-put-students-first-with-nat"
+  },
+  {
+   "text": "French Ministry of Education (2025). Cadre d'usage de l'IA en éducation (framework restricting direct generative AI use by primary school pupils).",
+   "url": "https://education.gouv.fr/cadre-d-usage-de-l-ia-en-education-450647"
+  },
+  {
+   "text": "RAND Corporation (2026). More students use AI for homework, and more believe it harms critical thinking (American Youth Panel, May and December 2025).",
+   "url": "https://www.rand.org/pubs/research_reports/RRA4742-1.html"
+  },
+  {
+   "text": "Stanford Institute for Human-Centered AI (2026). The 2026 AI Index Report: Education.",
+   "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/education"
+  },
+  {
+   "text": "OECD (2025). Evolving AI capabilities and the school curriculum (calculator analogy, citing the 1980 NCTM recommendations).",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/evolving-ai-capabilities-and-the-school-curriculum_18a729bb/647880aa-en.pdf"
+  },
+  {
+   "text": "OECD (2026). OECD Digital Education Outlook 2026.",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/01/oecd-digital-education-outlook-2026_940e0dd8/062a7394-en.pdf"
+  },
+  {
+   "text": "Lancet Gastroenterology & Hepatology (2025). Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy: A multicentre, observational study (Poland).",
+   "url": "https://doi.org/10.1016/S2468-1253(25)00133-5"
+  },
+  {
+   "text": "Endoscopy (2026). Learning and deskilling effects of artificial intelligence in colonoscopy among endoscopists with different levels of experience: A pragmatic, prospective trial.",
+   "url": "https://doi.org/10.1055/a-2858-7084"
+  },
+  {
+   "text": "OECD (2026). PISA 2029 Media and Artificial Intelligence Literacy (MAIL) assessment framework, first draft. Mandatory AI education in China and the UAE (2025–26 school year) as reported in the Stanford 2026 AI Index.",
+   "url": "https://www.oecd.org/en/about/projects/pisa-2029-media-and-artificial-intelligence-literacy.html"
+  }
+ ]
+}
