@@ -13,11 +13,20 @@ const INBOX_W = 200;
 const GAP = 16;
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-const bezier = (p, t) => {
+// A wire is a chain of cubic segments, each [p0, c1, c2, p3]; most wires have one.
+const cubic = (p, t) => {
   const u = 1 - t;
   return [0, 1].map((i) => u * u * u * p[0][i] + 3 * u * u * t * p[1][i] + 3 * u * t * t * p[2][i] + t * t * t * p[3][i]);
 };
-const pathD = (p) => `M${p[0].join(" ")} C${p[1].join(" ")} ${p[2].join(" ")} ${p[3].join(" ")}`;
+const bezier = (segs, t) => {
+  const lens = segs.map((p) => Math.hypot(p[3][0] - p[0][0], p[3][1] - p[0][1]) || 1);
+  let d = t * lens.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < segs.length; i++) {
+    if (d <= lens[i] || i === segs.length - 1) return cubic(segs[i], Math.min(1, d / lens[i]));
+    d -= lens[i];
+  }
+};
+const pathD = (segs) => `M${segs[0][0].join(" ")}` + segs.map((p) => ` C${p[1].join(" ")} ${p[2].join(" ")} ${p[3].join(" ")}`).join("");
 
 function timeline(cs) {
   const events = [];
@@ -121,20 +130,35 @@ export default function Flow({ graph }) {
   const { narrow, pos, W, H } = layout(graph.cols, width);
   const current = cases[caseIndex];
   const onPath = new Set(current.steps.map((s) => s.n));
+  // Only wires the case actually travels, not every wire between two visited nodes.
+  const travelled = new Set(current.steps.slice(1).map((s, i) => `${current.steps[i].n}>${s.n}`));
   const entryY = 32 + caseIndex * 72 + 32;
 
-  const curve = (a, b) => {
+  const bend = (p0, p3) => {
+    const m = (p0[0] + p3[0]) / 2;
+    return [p0, [m, p0[1]], [m, p3[1]], p3];
+  };
+  // `via` names two stacked nodes in one column: the wire runs through the gap
+  // between them, then straight across to `b`, so it skips past the columns in
+  // between instead of cutting behind their boxes.
+  const curve = (a, b, via) => {
     if (!narrow) {
       const p0 = a ? [a.x + a.w, a.y + a.h / 2] : [0, entryY];
       const p3 = [b.x, b.y + b.h / 2];
-      const m = (p0[0] + p3[0]) / 2;
-      return [p0, [m, p0[1]], [m, p3[1]], p3];
+      if (!via) return [bend(p0, p3)];
+      const [top, bottom] = via.map((id) => pos[id]);
+      const gapY = (top.y + top.h + bottom.y) / 2;
+      const g0 = [top.x, gapY];
+      const g1 = [top.x + top.w, gapY];
+      const turn = [g1[0] + (b.x - g1[0]) * 0.25, p3[1]];
+      return [bend(p0, g0), bend(g0, g1), bend(g1, turn), bend(turn, p3)];
     }
     const p0 = a ? [a.x + a.w / 2, a.y + a.h] : [W / 2, 0];
     const p3 = [b.x + b.w / 2, b.y];
     const m = (p0[1] + p3[1]) / 2;
-    return [p0, [p0[0], m], [p3[0], m], p3];
+    return [[p0, [p0[0], m], [p3[0], m], p3]];
   };
+  const edgeVia = Object.fromEntries(graph.edges.map(([a, b, opts]) => [`${a}>${b}`, opts?.via]));
 
   const nodeState = {};
   const nodeLines = {};
@@ -148,7 +172,7 @@ export default function Flow({ graph }) {
     if (e.type === "go") {
       hot[`${e.from || "in"}>${e.to}`] = { p: ease(p), tone: e.tone };
       if (p < 1) {
-        const [x, y] = bezier(curve(e.from ? pos[e.from] : null, pos[e.to]), ease(p));
+        const [x, y] = bezier(curve(e.from ? pos[e.from] : null, pos[e.to], edgeVia[`${e.from}>${e.to}`]), ease(p));
         token = { x: Math.round(x), y: Math.round(y), label: e.label, tone: e.tone };
       }
     } else {
@@ -163,7 +187,7 @@ export default function Flow({ graph }) {
 
   const first = current.steps[0].n;
   const wires = [
-    ...graph.edges.map(([a, b]) => ({ key: `${a}>${b}`, pts: curve(pos[a], pos[b]), used: onPath.has(a) && onPath.has(b) })),
+    ...graph.edges.map(([a, b, opts]) => ({ key: `${a}>${b}`, pts: curve(pos[a], pos[b], opts?.via), used: travelled.has(`${a}>${b}`) })),
     { key: `in>${first}`, pts: curve(null, pos[first]), used: true },
   ];
 

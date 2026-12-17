@@ -233,6 +233,16 @@
    [
     "excel",
     "human"
+   ],
+   [
+    "classify",
+    "human",
+    {
+     "via": [
+      "pdf",
+      "excel"
+     ]
+    }
    ]
   ],
   "cases": [
@@ -371,49 +381,29 @@
       "n": "classify",
       "lines": [
        [
-        "called it an order",
-        "warn"
-       ]
-      ],
-      "end": "warn",
-      "tone": "accent",
-      "token": "return.pdf"
-     },
-     {
-      "n": "pdf",
-      "lines": [
+        "return slip",
+        "info"
+       ],
        [
-        "fields read",
-        "ok"
-       ]
-      ],
-      "end": "done",
-      "tone": "accent",
-      "token": "order"
-     },
-     {
-      "n": "gate",
-      "lines": [
-       [
-        "V7 negative qty",
+        "not an order",
         "bad"
        ]
       ],
       "end": "blocked",
       "tone": "accent",
-      "token": "JSON"
+      "token": "return.pdf"
      },
      {
       "n": "human",
       "lines": [
        [
-        "ticket opened",
+        "sent for human review",
         "info"
        ]
       ],
       "end": "done",
       "tone": "signal",
-      "token": "ticket"
+      "token": "email"
      }
     ]
    },
